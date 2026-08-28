@@ -1,0 +1,49 @@
+<div style="height: 75vh;">
+	<div id="message" style="text-align:center;background-color:#009900;color:#ffffff;border-radius:25px; padding:5px; margin-bottom:5px;">-ready-</div>
+	<style type="text/css" media="screen">
+		#editor{position:absolute;top:150px;right:50px;bottom:185px;left:50%;}
+		#proof_canvas{position:absolute;top:150px;right:50%;bottom:185px;left:50px;}
+	</style>
+	<select id="editor_mode" onchange="editor.session.setMode('ace/mode/'+this.value);">
+		<option value="text">TXT</option>
+		<option value="html" selected>HTML</option>
+		<option value="javascript">JS</option>
+		<option value="css">CSS</option>
+		<option value="php">PHP</option>
+	</select>
+	<input type="button" value="Break HTML Source" style="background-color:#800;color:#fff;" onclick="if(document.getElementById('editor_mode').selectedIndex==1){editor.setValue(editor.getValue().replace(/>/g,'>\n').replace(/\n\n/g,'\n'), -1);}" />
+	<input type="button" value="Un-Break HTML Source" style="background-color:#800;color:#fff;" onclick="if(document.getElementById('editor_mode').selectedIndex==1){editor.setValue(editor.getValue().replace(/>\n/g,'>'),-1);}" />
+	<input type="button" value="Clean Source" style="background-color:#808;color:#fff;" onclick="if(document.getElementById('editor_mode').selectedIndex==1){cleanUp();}" />
+	<input type="button" value="[P] to [BR]" style="background-color:#808;color:#fff;" onclick="if(document.getElementById('editor_mode').selectedIndex==1){p2br();}" />
+	<input type="button" value="Copy Source" style="background-color:#555;color:#fff;" onclick="document.getElementById('copier').value=editor.getValue();document.getElementById('copier').select();document.execCommand('copy');msg();this.select();" />
+	<input type="text" value="" style="width:150px;" placeholder="[backup-label]" id="editor_label" />
+	<a title="Download Source Code" href="#" id="export" target="_blank" style="cursor:default;font-family:sans-serif;color:#fff;font-size:12px;background-color:#008;border:#aaa solid 1px;padding:3px 10px 2px 10px;text-decoration:none;" onmouseover="updateDownload();this.href='data:text/json;charset=utf-8,'+escape(editor.getValue());">Create Backup Copy</a>
+	<textarea id="copier" style="width:10px;height:10px;color:#fff;border:#fff solid 0;resize:none;overflow:hidden;"></textarea>
+	<div id="editor"></div>
+</div>
+<div id="proof_canvas" title="double-click transfers visual to code"><div id="proof_panel" style="height:60vh;border:#000 solid 1px;overflow:auto;" contenteditable onfocus="if(this.innerHTML=='<em>[-double-click transfers VISUAL to CODE-]</em>'){this.innerHTML=''};" onblur="if(this.innerHTML==''){this.innerHTML='<em>[-double-click transfers VISUAL to CODE-]</em>'};" ondblclick="editor.setValue(this.innerHTML);"><em>[-double-click transfers VISUAL to CODE-]</em></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.23.0/ace.js"></script>
+<script>
+var editor = ace.edit("editor");
+editor.setTheme("ace/theme/chaos");
+editor.getSession().setMode("ace/mode/html");
+editor.session.setUseWrapMode(true);
+editor.setHighlightActiveLine(true);
+editor.setOptions({fontSize:"16px"});
+editor.session.on('change', function(){if(document.getElementById('editor_mode').selectedIndex==1){document.getElementById('proof_panel').innerHTML=editor.getValue();}});
+function msg(){document.getElementById('message').style.backgroundColor='#990000';document.getElementById('message').innerHTML='COPIED!';setTimeout('document.getElementById(\'message\').style.backgroundColor=\'#009900\';document.getElementById(\'message\').innerHTML=\'-ready-\';',1000);}
+function p2br(){
+	editor.setValue(editor.getValue().replace(/(<p>)/ig,'').replace(/(<p([^>]+)>)/ig,'').replace(/(<\/p>)/ig,'<br />').replace(/\n\n/g,'\n'),-1);
+}
+function cleanUp(){
+	editor.setValue(editor.getValue().replace(/(<!([^>]+)>)/ig,'').replace(/(<html([^>]+)>)/ig,'').replace(/(<\/html>)/ig,'').replace(/(<body([^>]+)>)/ig,'').replace(/(<body>)/ig,'').replace(/(<\/body>)/ig,'').replace(/(<meta([^>]+)>)/ig,'').split('</head>').splice(-1).toString().replace(/(<xml([^>]+)\/xml>)/ig,'').replace(/(<link([^>]+)>)/ig,'').replace(/(<p([^>]+)>)/ig,'<p>').replace(/(<o:p>)/ig,'').replace(/(<\/o:p>)/ig,'').replace(/(<div([^>]+)>)/ig,'<div>').replace(/(<span([^>]+)>)/ig,'').replace(/(<span>)/ig,'').replace(/(<\/span>)/ig,'').replace(/(<font([^>]+)>)/ig,'<font>').replace(/(<\/font>)/ig,'<font>').replace(/(<strong([^>]+)>)/ig,'<strong>').replace(/(<em([^>]+)>)/ig,'<em>').replace(/(<small([^>]+)>)/ig,'<small>').replace(/(<sup([^>]+)>)/ig,'<sup>').replace(/(<sub([^>]+)>)/ig,'<sub>').replace(/(<li([^>]+)>)/ig,'<li>').replace(/(<ul([^>]+)>)/ig,'<ul>').replace(/(<ol([^>]+)>)/ig,'<ol>').replace(/(<i([^>]+)>)/ig,'<i>').replace(/(<b ([^>]+)>)/ig,'<b>').replace(/(<u([^>]+)>)/ig,'<u>').replace(/(<br([^>]+)>)/ig,'<br />').replace(/(style="(.*?)")/ig,'').replace(/(class="(.*?)")/ig,'').replace(/(<\/b><b>)/ig,'').replace(/(<\/i><i>)/ig,'').replace(/(<\/strong><strong>)/ig,'').replace(/(<\/em><em>)/ig,'').replace(/(<\/sub><sub>)/ig,'').replace(/(<\/sup><sup>)/ig,'').replace(/(<b>)/ig,'<strong>').replace(/(<\/b>)/ig,'</strong>').replace(/(<i>)/ig,'<em>').replace(/(<\/i>)/ig,'</em>').replace(/(style([^>]+)')/ig,'').replace(new RegExp('<b'+String.fromCharCode(13)+String.fromCharCode(10)+'>','ig'),'<strong>').replace(new RegExp('<b'+String.fromCharCode(10)+'>','ig'),'<strong>').replace(new RegExp('<b'+String.fromCharCode(13)+'>','ig'),'<strong>'),-1);
+}
+function updateDownload(){
+	d=new Date();
+	ext=['txt','html','js','css','php'];
+	document.getElementById('export').setAttribute('download',document.getElementById('editor_label').value+'_ACEeditor_'+d.toLocaleString().replace(/,/g,"")+'_bak.'+ext[document.getElementById('editor_mode').selectedIndex]);
+}
+updateDownload();
+window.onload=function(){setTimeout('document.getElementById(\'proof_panel\').style.height=document.getElementsByClassName(\'ace_content\')[0].style.height.replace(\'px\',\'\')-40+\'px\';',10);}
+window.onresize=function(){setTimeout('document.getElementById(\'proof_panel\').style.height=document.getElementsByClassName(\'ace_content\')[0].style.height.replace(\'px\',\'\')-40+\'px\';',100);}
+</script>
