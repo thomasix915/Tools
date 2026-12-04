@@ -29,7 +29,7 @@
 			}
 		</style>
 		<script type="text/javascript">
-			if(location.protocol==='http:'){location.protocol='https:';}
+			// if(location.protocol==='http:'){location.protocol='https:';}
 			var local_storage_handle='nanowiki-'+window.location.pathname.substring(window.location.pathname.lastIndexOf("/")+1).replace(/%20/g,' ');
 			if((localStorage.getItem(local_storage_handle)==undefined) || (localStorage.getItem(local_storage_handle)=='')){localStorage.setItem(local_storage_handle,'|');}
 			if(window.location.href.indexOf('?clear')<0){var nanowiki_localcontent=localStorage.getItem(local_storage_handle).split('|');}else{localStorage.setItem(local_storage_handle,'|');window.location.href=window.location.href.replace('?clear','');}
@@ -172,10 +172,10 @@
 	<body cz-shortcut-listen="true">
 		<span style="font-size:24px;font-weight:bold;" id="page_title" ondblclick="changeTitle();">IMAGE RESIZER</span>
 		<div style="float:right; width:300px; text-align:right;">
-			<div id="localstorage_updated" style="width: 100px; display: inline; padding: 3px; color: rgb(255, 255, 255); background-color: rgb(0, 153, 0);" title="Store changes in BROWSER MEMORY of LOCAL DEVICE.">&nbsp;Memorize<span style="cursor:help;" onclick="alert('=== MEMORIZATON ===\nStores changes in BROWSER MEMORY of local device.\nMemory bank used is dependent on Wiki filename.\nWrite to FILE SYSTEM with black button (local copy).');">[?]</span>:<input type="checkbox" id="nanowiki_panel_autosave" style="vertical-align:middle;" onclick="updateLocalStorage();" checked="true">&nbsp;</div>&nbsp;<span title="Download a 'blank' copy" style="background-color:#D4D0C8;padding:1px;border:#F2F0EE outset 3px;border-radius:5px;cursor:default;"><a href="nanowiki.html" download="nanowiki_blank.html" style="text-decoration:none;color:#000000;cursor:default;">&nbsp;[+]&nbsp;</a></span>
+			<div id="localstorage_updated" style="width: 100px; display: inline; padding: 3px;" title="Store changes in BROWSER MEMORY of LOCAL DEVICE.">&nbsp;Memorize<span style="cursor:help;" onclick="alert('=== MEMORIZATON ===\nStores changes in BROWSER MEMORY of local device.\nMemory bank used is dependent on Wiki filename.\nWrite to FILE SYSTEM with black button (local copy).');">[?]</span>:<input type="checkbox" id="nanowiki_panel_autosave" style="vertical-align:middle;" onclick="updateLocalStorage();" checked="true">&nbsp;</div>&nbsp;<span title="Download a 'blank' copy" style="background-color:#D4D0C8;padding:1px;border:#F2F0EE outset 3px;border-radius:5px;cursor:default;"><a href="nanowiki.html" download="nanowiki_blank.html" style="text-decoration:none;color:#000000;cursor:default;">&nbsp;[+]&nbsp;</a></span>
 			<span title="Help" style="background-color:#D4D0C8;padding:1px;border:#F2F0EE outset 3px;border-radius:5px;color:#000000;cursor:default;" onclick="if(visible2){visible2=0;document.getElementById('help').style.display='none';this.innerHTML='&nbsp;???&nbsp;';}else{visible2=1;document.getElementById('help').style.display='block';this.innerHTML='&nbsp;-close-&nbsp;';}">&nbsp;???&nbsp;</span>
 			<span title="SAVE ALL CHANGES (OVERWRITE OLD FILE)" style="background-color:#111111;padding:1px;border:#F2F0EE outset 3px;border-radius:5px;cursor:default;"><a href="#" id="save" style="text-decoration:none;color:#ffffff; font-weight:bold;cursor:default;" onmouseover="this.href='data:text/json;charset=utf-8,'+escape('&lt;!DOCTYPE html&gt;&lt;html lang='+String.fromCharCode(34)+'en-US'+String.fromCharCode(34)+'&gt;'+document.getElementsByTagName('HTML')[0].innerHTML+'&lt;/html&gt;');" onmouseout="this.href='#';" download="TOOL_image_resizer.html">&nbsp;=&gt;&nbsp;<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAJCAIAAAECyEFfAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAAOUlEQVR42k2MAQ4AIAgCsS/5V75bJDljc+DJRGbin126BpJ4eajgsDaW2r4XLeUli5JRiHl3f+6uHI8CSM+MQGJ9AAAAAElFTkSuQmCC">&nbsp;</a></span>
-			<div style="color:#aaaaaa; font-size:11px; padding-top:5px;">LATEST UPDATE: <span id="last_update">8/26/2026, 4:29:16 PM</span></div>
+			<div style="color:#aaaaaa; font-size:11px; padding-top:5px;">LATEST UPDATE: <span id="last_update">11/23/2026, 12:58:23 PM</span></div>
 		</div>
 		<div style="clear:both; display:none;" id="help">
 			WHAT IS THIS?<br>
@@ -506,13 +506,19 @@ function b64x(){
 	document.getElementById('b64link').value='<a href='+String.fromCharCode(34)+document.getElementById('image_output').src+String.fromCharCode(34)+' target='+String.fromCharCode(34)+'_blank'+String.fromCharCode(34)+'>[link-label]</a>';
 	document.getElementById('b64image').value='<img style='+String.fromCharCode(34)+'max-width:100%;height:auto;'+String.fromCharCode(34)+' src='+String.fromCharCode(34)+document.getElementById('image_output').src+String.fromCharCode(34)+' />';
 	document.getElementById('image_link').href=document.getElementById('image_output').src;
+
 	if(document.getElementById('jpg').checked){
 		document.getElementById('image_link').setAttribute('download',filename+'.jpg');
+		document.getElementById('b64favicon').value='Image type (Out:) must be PNG!';
+
 	}else if(document.getElementById('png').checked){
 		document.getElementById('image_link').setAttribute('download',filename+'.png');
+		document.getElementById('b64favicon').value='<link href='+String.fromCharCode(34)+document.getElementById('image_output').src+String.fromCharCode(34)+' rel='+String.fromCharCode(34)+'icon'+String.fromCharCode(34)+' type='+String.fromCharCode(34)+'image/png'+String.fromCharCode(34)+' target='+String.fromCharCode(34)+'_blank'+String.fromCharCode(34)+'>';
 	}else{
 		document.getElementById('image_link').setAttribute('download',filename+'.webp');
+		document.getElementById('b64favicon').value='Image type (Out:) must be PNG!';
 	}
+
 }
 </script>
 <div style="height:225px;overflow-y:auto;overflow-x:hidden;">
@@ -636,7 +642,7 @@ function b64x(){
 <div style="text-align:center;">
 	<textarea ondblclick="this.select();document.execCommand('copy');msg();" readonly="" style="resize:none;border-radius:5px;width:175px;height:75px;font-size:9px;font-family:monospace;vertical-align:middle;" id="b64plain" title="base64 - plain" placeholder="[base64 - plain]"></textarea>
 	<textarea ondblclick="this.select();document.execCommand('copy');msg();" readonly="" style="resize:none;border-radius:5px;width:175px;height:75px;font-size:9px;font-family:monospace;vertical-align:middle;" id="b64link" title="base64 - link" placeholder="[base64 - link]"></textarea>
-	<textarea ondblclick="this.select();document.execCommand('copy');msg();" readonly="" style="resize:none;border-radius:5px;width:175px;height:75px;font-size:9px;font-family:monospace;vertical-align:middle;" id="b64image" title="base64 - image" placeholder="[base64 - image]"></textarea><br>
+	<textarea ondblclick="this.select();document.execCommand('copy');msg();" readonly="" style="resize:none;border-radius:5px;width:175px;height:75px;font-size:9px;font-family:monospace;vertical-align:middle;" id="b64image" title="base64 - image" placeholder="[base64 - image]"></textarea>	<textarea ondblclick="this.select();document.execCommand('copy');msg();" readonly="" style="resize:none;border-radius:5px;width:175px;height:75px;font-size:9px;font-family:monospace;vertical-align:middle;" id="b64favicon" title="base64 - favicon" placeholder="[base64 - favicon]"></textarea><br>
 	<input type="button" style="font-size:9px;" value="DOWNLOAD AS MS_WINDOWS.ICO (Firefox Only)" onclick="downloadIcon();">
 </div>
 <hr>
@@ -823,4 +829,5 @@ document.getElementById('image_output').src='data:image/jpeg;base64,/9j/4QDCRXhp
 			if(nanowiki_localcontent[0]){document.getElementById('nanowiki_panel_autosave').checked=true;}
 			if(document.getElementById('nanowiki_panel').innerHTML==''){document.getElementById('nanowiki_panel').innerHTML=nanowiki_localcontent[1];}
 		</script>
+
 </body></html>
