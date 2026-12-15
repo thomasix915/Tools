@@ -1,0 +1,514 @@
+<!DOCTYPE html><html lang="en-US"><head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width">
+		<link href="data:image/png;base64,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" rel="icon" type="image/png">
+		<title>AstroShots Processing Note</title>
+		<style type="text/css">
+			body{
+				font-family:monospace;
+				font-size:12px;
+			}
+			.title{
+				font-family:monospace;
+				font-weight:bold;
+				font-size:16px;
+			}
+			textarea{
+				font-family:monospace;
+				font-size:12px;
+				border-radius:5px;
+			}
+			input{
+				font-family:monospace;
+				font-size:12px;
+				border-radius:5px;
+			}
+			#dropper.hover{
+				background-color:#ffffff;
+				color:#000000;
+			}
+		</style>
+		<script type="text/javascript">
+//			if(location.protocol==='http:'){location.protocol='https:';}
+			var local_storage_handle='nanowiki-'+window.location.pathname.substring(window.location.pathname.lastIndexOf("/")+1).replace(/%20/g,' ');
+			if((localStorage.getItem(local_storage_handle)==undefined) || (localStorage.getItem(local_storage_handle)=='')){localStorage.setItem(local_storage_handle,'|');}
+			if(window.location.href.indexOf('?clear')<0){var nanowiki_localcontent=localStorage.getItem(local_storage_handle).split('|');}else{localStorage.setItem(local_storage_handle,'|');window.location.href=window.location.href.replace('?clear','');}
+
+			if(window.location.href.indexOf('?')<0){window.location.href+='?'+Date.now();}else{lr=window.location.href;if(lr.substr(lr.indexOf('?')+1)<Date.now()){window.location.href=lr.substr(0,lr.indexOf('?'))+'?'+(Date.now()+60000);}}
+			var editor_active=false;
+			var visible1=0;
+			var visible2=0;
+			var this_location=window.location.pathname.substring(window.location.pathname.lastIndexOf("/")+1).replace(/%20/g," ")+'';
+			if(this_location.indexOf('?')>0){this_location=this_location.substr(0,this_location.indexOf('?'));}
+			function addCol(ele){for(x=1;x<ele.parentNode.childNodes.length;x++){ele.parentNode.childNodes[x].innerHTML+='<td style="border:#cccccc solid 1px;vertical-align:top;" contenteditable="true"></td>';updateLocalStorage();}}
+			function subCol(ele){if(confirm('DELETE COLUMN?')){if(ele.innerHTML.split('</td>').length>4){for(x=1;x<ele.parentNode.childNodes.length;x++){content=ele.parentNode.childNodes[x].innerHTML.split('</td>');content.pop();content.pop();ele.parentNode.childNodes[x].innerHTML=content.join('</td>');updateLocalStorage();}}}}
+			function addRow(ele1,ele2){cols='';for(x=0;x<ele2.childNodes.length-2;x++){cols+='<td style="border:#cccccc solid 1px;vertical-align:top;" contenteditable="true"></td>';}ele1.innerHTML+='<tr>'+cols+'</tr>';updateLocalStorage();}
+			function subRow(ele){if(confirm('DELETE ROW?')){if(ele.innerHTML.split('</tr>').length>3){content=ele.innerHTML.split('</tr>');content.pop();content.pop();ele.innerHTML=content.join('</tr>');updateLocalStorage();}}}
+
+			function addInstantNotesTable(){
+				if(document.querySelector('#new_content').value=='[content]'){document.querySelector('#new_content').value='';}
+				document.getElementById('new_content').value+='\n\n<table style="width:99%;" border="1"><tbody><tr><td style="width:10px;cursor:pointer;color:#009900;font-weight:bold;" onclick="addRow(this.parentNode.parentNode,this.parentNode.nextElementSibling);">[R]</td><td style="width:10px;cursor:pointer;color:#990000;font-weight:bold;" onclick="subRow(this.parentNode.parentNode);">[R]</td><td style="cursor:not-allowed;background-color:#000000; color:#ffffff" colspan="1000"></td></tr><tr><td rowspan="100" style="width:10px;cursor:pointer;color:#009900;font-weight:bold;" onclick="addCol(this.parentNode);">[C]</td><td rowspan="100" style="width:10px;cursor:pointer;color:#990000;font-weight:bold;" onclick="subCol(this.parentNode);">[C]</td><td style="border:#cccccc solid 1px;vertical-align:top;" contenteditable="true" onkeyup="updateLocalStorage();"></td></tr></tbody></table>';
+			}
+			function addCrypto(){
+				if(document.querySelector('#new_content').value=='[content]'){document.querySelector('#new_content').value='';}
+				document.getElementById('new_content').value+='\n<span><textarea style="width:50%;height:300px;"></textarea></span><br />Password: <input style="width:75px;" type="password"><input value="encrypt" onclick="key=this.previousElementSibling.value;cryptlock=this.previousElementSibling.previousElementSibling.previousElementSibling;org=cryptlock.firstChild.value;cryptlock.innerHTML=\'\';for(x=0;x<org.length;x++){cryptlock.innerHTML+=\'| \'+(org.charCodeAt(x)*1+key.charCodeAt(x%key.length)*1);}" type="button" /><input value="decrypt" onclick="key=this.previousElementSibling.previousElementSibling.value;cryptlock=this.previousElementSibling.previousElementSibling.previousElementSibling.previousElementSibling;org=cryptlock.innerHTML.substr(1).split(\'| \');cryptlock.innerHTML=\'<textarea style=\'+String.fromCharCode(34)+\'width:50%;height:300px;\'+String.fromCharCode(34)+\'></textarea>\';for(x=0;x<org.length;x++){if(org[x]){cryptlock.firstChild.value+=String.fromCharCode(org[x]-key.charCodeAt(x%key.length));}}" type="button" /></span>';
+			}
+			function addShowHide(){
+				if(document.querySelector('#new_content').value=='[content]'){document.querySelector('#new_content').value='';}
+				document.getElementById('new_content').value+='\n<div style="font-size:10px;text-align:center;background-color:#eeeeee;">[---click to expand/collapse---]</div><div style="height:50px;overflow:hidden;cursor:ns-resize;" onclick="if(this.style.overflow==\'hidden\'){this.style.overflow=\'visible\';this.style.height=\'auto\';}else{this.style.overflow=\'hidden\';this.style.height=\'50px\';}">\n\n</div>';
+			}
+			function addEmailReply(){
+				if(document.querySelector('#new_content').value=='[content]'){document.querySelector('#new_content').value='';}
+				document.getElementById('new_content').value+='\n\n<input value="send message" onclick="window.open(\'mailto:ingothomas@gmail.com?subject=\'+escape(\'NOTE REPLY TO: \'+this.parentNode.previousSibling.innerHTML)+\'&body=SENT%20FROM%3A%20\'+escape(window.location.href)+\'%0A%0A%0A\');" type="button">';
+			}
+			function getUpdateDate(){
+				var d = new Date();
+				return d.toLocaleString();
+			}
+			function updateLocalStorage(){
+				if(document.getElementById('nanowiki_panel_autosave').checked){localStorage.setItem(local_storage_handle,document.getElementById('nanowiki_panel_autosave').checked+'|'+document.getElementById('nanowiki_panel').innerHTML);document.getElementById('localstorage_updated').style.color='#fff';document.getElementById('localstorage_updated').style.backgroundColor='#090';};
+			}
+			function addWiki(title, content){
+				var random_id=Math.floor((Math.random()*9999999999)+1);
+				document.getElementById('nanowiki_panel').innerHTML+='<div id="'+random_id+'" style="border:#cccccc solid 1px; margin:5px; padding:5px; border-radius:5px;"><div class="title" id="title'+random_id+'">'+title+'</div><div id="content'+random_id+'">'+parseTemplates(content).replace(new RegExp('  ','mg'),'&nbsp;&nbsp;').replace(new RegExp(String.fromCharCode(10),'mg'),'<br />')+'</div><div style="clear:both;">&nbsp;</div><hr /><div style="width:65px;float:left;"><span title="Move up" style="background-color:#000077;padding:1px;border:#F2F0EE outset 3px;border-radius:5px;cursor:default;" onclick="moveWiki(0,\''+random_id+'\');">&nbsp;<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAICAIAAAHNYULHAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAAdUlEQVR42m1NuQ2AMAw8sgNjsADL0FHTeQvkLZiAlJSpEYooMD2KMgQ4QUIgcc3Z99gACFwTlFm80qCTYal0LHSzUm0o0fQGmDcVETuXiOwZUtmKb8EiQdPcJucweIFQT3KmDEvInyj7bhn3OxHXfPDTevCvXjOnKXEFcZQuAAAAAElFTkSuQmCC" />&nbsp;</span><span title="Move down" style="background-color:#000077;padding:1px;border:#F2F0EE outset 3px;border-radius:5px;cursor:default;" onclick="moveWiki(1,\''+random_id+'\');">&nbsp;<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAICAIAAAHNYULHAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAAZ0lEQVR42mNgYChnmHD7CgOQBlFgZjkTAxgwggVjgawC1cUgsXwVIKENkZmQBlLyHKoUCJBZaS5AKgCsohyoFGhqGpQsRxiPBpgYrNxvb9OD8wO2dWxLA7sBzDXY9t/plnVfwTEQBwBlXiHWjsWwaQAAAABJRU5ErkJggg==" />&nbsp;</span></div><div style="width:45px;float:right;"><span title="REMOVE" style="background-color:#770000;padding:1px;border:#F2F0EE outset 3px;border-radius:3px;cursor:default;" onclick="if(confirm(\'DELETE?\')){removeWiki(\''+random_id+'\');}">&nbsp;<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAnUlEQVR42mNkwA12AbErlH0MiK2xKWLEophYADYUZsB/ICBJNyMjI4SC8mcDcQqJLpgL0gMzwMHd3X3/jh07iNLp4eHBsHPnTkcg8wCGAXFxcQyfP39mWL9+PZj9/v17hs2bNzOEhoYy/PjxA8zGawDUb6BAwckeNWDQGwCSfPXqFcO5c+fwsnEaQG5KlALii0AsQmQ+eAvERkD8CAD5O8gRRpPKTQAAAABJRU5ErkJggg==" style="margin-bottom:-3px;" />&nbsp;</span></div><div style="width:45px;float:right;"><span title="EDIT" style="background-color:#007700;padding:1px;border:#F2F0EE outset 3px;border-radius:3px;cursor:default;" onclick="editWiki(\''+random_id+'\');">&nbsp;<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABbElEQVR42rWTO2vCUBTH/7FDhoAEbA0dBEHBRdz9DnXo4mQJwUmnDAHN0EDTJWPmOqibg9BFp3wFN10sGHETHwQE6VBLmnP7oAUfaaEHLtzD5fe759wHhz9EJpO5c8fj5xfA4n4Lx2Ixs9Vq3eq6jqfRSOcCw7UPPARr54egQqGAbreLTqeDeDwORVHQaDSgaZpJFcwjkYiUSCT2wvl8Hu12G4ZhYDAYQBAEVCoV3JRK96v12iCBL4oiPM87WHa9XofruvB9n1VCQlmWWfsnBQRPp1Nst1v0+33UajWYpgme508LCF4sFmx8wtRKsVik/LiA4OVyyeBer8dgy7LYgVL+we4X2LaNZrMJSZLgOM4XTJFMJjGbzY4LcrkchsMhm3+HQwkmkwnS6TSy2SzK5TJUVf3R2kkBLe52O6RSqb23EqqFY/EvgjnHcVI0Gg0l2Gw29CJXwfSCCc6Aq9f3z3QZykAbAtXgAz5S8gbiBb+FSaOmpAAAAABJRU5ErkJggg==" style="margin-bottom:-3px;" />&nbsp;</span></div><hr style="clear:both;position:relative;top:5px;" /></div><!--~-->';
+				document.getElementById('last_update').innerHTML=getUpdateDate();
+				document.getElementById('new_title').value='[title]';
+				document.getElementById('new_content').value='[content]';
+				document.getElementById('tutorial_text').innerHTML='&nbsp;';
+				document.getElementById('new').style.display='none';
+				clearTempImages();
+				updateLocalStorage();
+			}
+			function clearTempImages(){
+				document.getElementById('results').innerHTML='';
+				document.getElementById('media_buffer').innerHTML='';
+				document.querySelector('#b64s').value='';
+				document.querySelector('#b64').innerHTML='';
+				document.querySelector('#b64r').innerHTML='';
+				document.getElementById('image_resizer_org').src='';
+				document.getElementById('image_resizer_resized').innerHTML='';
+			}
+			function parseTemplates(content){
+				var section=[];
+				var end_params;
+				var params;
+				var tail;
+				var pars=[];
+				var width;
+				var result;
+
+				section=content.split('{IMG|');
+				for(x=1;x<section.length;x++){
+					end_params=section[x].indexOf('}');
+					params=section[x].substr(0,end_params);
+					tail=section[x].substr(end_params+1);
+					pars=params.split('|');
+					if(pars.length>1){width=' width:'+pars[1]+';';}else{width='';}
+					result='<img src="images/'+pars[0]+'" style="margin:5px; border:0;'+width+' max-width:99%;';
+					if(pars.length>2){result+=' float:'+pars[2]+';';}
+					section[x]=result+'" />'+tail;
+				}
+				content=section.join('');
+
+				section=content.split('{DOC|');
+				for(x=1;x<section.length;x++){
+					end_params=section[x].indexOf('}');
+					params=section[x].substr(0,end_params);
+					tail=section[x].substr(end_params+1);
+					pars=params.split('|');
+					result='<a href="documents/'+pars[0]+'" target="_blank">';
+					section[x]=result+pars[1]+'</a>'+tail;
+				}
+				content=section.join('');
+
+				section=content.split('{LINK|');
+				for(x=1;x<section.length;x++){
+					end_params=section[x].indexOf('}');
+					params=section[x].substr(0,end_params);
+					tail=section[x].substr(end_params+1);
+					pars=params.split('|');
+					result='<a href="'+pars[0]+'"';
+					if(pars[2].toLowerCase()=='yes'){result+=' target="_blank"';}
+					section[x]=result+'>'+pars[1]+'</a>'+tail;
+				}
+				content=section.join('');
+
+				return content;
+			}
+			function editWiki(random_id){
+				if(!editor_active){
+					editor_active=true;
+					document.getElementById('new').style.display='block';
+					visible1=1;
+					clearTempImages();
+					media_count=0;
+					editor_content=document.getElementById('content'+random_id).innerHTML;
+					// extract image data
+					editor_segments=editor_content.split('<img src="');
+					if(editor_segments.length>1){
+						for(x=1;x<editor_segments.length;x++){
+							media_count++;
+							mediaBufferAdd(editor_segments[x].substr(0,editor_segments[x].indexOf('"')),media_count)
+							editor_segments[x]=editor_segments[x].substr(editor_segments[x].indexOf('"'));
+						}
+					}
+					editor_content=editor_segments.join('<img src="[-MEDIA BUFFER ITEM-]');
+					// extract file data
+					editor_segments=editor_content.split('<a href="data:');
+					if(editor_segments.length>1){
+						for(x=1;x<editor_segments.length;x++){
+							media_count++;
+							mediaBufferAdd(editor_segments[x].substr(0,editor_segments[x].indexOf('"')),media_count)
+							editor_segments[x]=editor_segments[x].substr(editor_segments[x].indexOf('"'));
+						}
+					}
+					editor_content=editor_segments.join('<a href="data:[-MEDIA BUFFER ITEM-]');
+
+					var editor='<input id="edit_title" type="text" class="title" style="width:99%" value="'+document.getElementById('title'+random_id).innerHTML+'" /><textarea id="edit_content" style="width:99%; height:200px;">'+editor_content.replace(new RegExp('/textarea','mg'),'/text_area').replace(new RegExp('&nbsp;&nbsp;','mg'),'  ').replace(new RegExp('<br>','mg'),String.fromCharCode(10))+'</textarea><input type="button" style="width:99%; background-color:#770000; color:#ffffff;" value="-COMMIT CHANGES-" onclick="finishEditWiki('+random_id+');" />';
+					document.getElementById(random_id).innerHTML=editor;
+				}else{
+					alert('EDITOR ACTIVE!\n================\n\nPlease close active editor before opening new one!');
+				}
+			}
+			function finishEditWiki(random_id){
+				editor_content=document.getElementById('edit_content').value;
+				// re-insert media data
+				editor_segments=editor_content.split('[-MEDIA BUFFER ITEM-]');
+				if(editor_segments.length>1){
+				media_items=document.getElementsByClassName('media_lib_item');
+				for(x=1;x<editor_segments.length;x++){
+						editor_segments[x]=media_items[x-1].value+editor_segments[x].substr(editor_segments[x].indexOf('"'));
+					}
+				}
+				editor_content=editor_segments.join('');
+				var final='<div class="title" id="title'+random_id+'">'+document.getElementById('edit_title').value+'</div><div id="content'+random_id+'">'+parseTemplates(editor_content.replace(new RegExp('/text_area','mg'),'/textarea').replace(new RegExp('  ','mg'),'&nbsp;&nbsp;').replace(new RegExp(String.fromCharCode(10),'mg'),'<br />'))+'</div><div style="clear:both;">&nbsp;</div><hr /><div style="width:65px;float:left;"><span title="Move up" style="background-color:#000077;padding:1px;border:#F2F0EE outset 3px;border-radius:5px;cursor:default;" onclick="moveWiki(0,\''+random_id+'\');">&nbsp;<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAICAIAAAHNYULHAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAAdUlEQVR42m1NuQ2AMAw8sgNjsADL0FHTeQvkLZiAlJSpEYooMD2KMgQ4QUIgcc3Z99gACFwTlFm80qCTYal0LHSzUm0o0fQGmDcVETuXiOwZUtmKb8EiQdPcJucweIFQT3KmDEvInyj7bhn3OxHXfPDTevCvXjOnKXEFcZQuAAAAAElFTkSuQmCC" />&nbsp;</span><span title="Move down" style="background-color:#000077;padding:1px;border:#F2F0EE outset 3px;border-radius:5px;cursor:default;" onclick="moveWiki(1,\''+random_id+'\');">&nbsp;<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAICAIAAAHNYULHAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAAZ0lEQVR42mNgYChnmHD7CgOQBlFgZjkTAxgwggVjgawC1cUgsXwVIKENkZmQBlLyHKoUCJBZaS5AKgCsohyoFGhqGpQsRxiPBpgYrNxvb9OD8wO2dWxLA7sBzDXY9t/plnVfwTEQBwBlXiHWjsWwaQAAAABJRU5ErkJggg==" />&nbsp;</span></div><div style="width:45px;float:right;"><span title="REMOVE" style="background-color:#770000;padding:1px;border:#F2F0EE outset 3px;border-radius:3px;cursor:default;" onclick="if(confirm(\'DELETE?\')){removeWiki(\''+random_id+'\');}">&nbsp;<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAnUlEQVR42mNkwA12AbErlH0MiK2xKWLEophYADYUZsB/ICBJNyMjI4SC8mcDcQqJLpgL0gMzwMHd3X3/jh07iNLp4eHBsHPnTkcg8wCGAXFxcQyfP39mWL9+PZj9/v17hs2bNzOEhoYy/PjxA8zGawDUb6BAwckeNWDQGwCSfPXqFcO5c+fwsnEaQG5KlALii0AsQmQ+eAvERkD8CAD5O8gRRpPKTQAAAABJRU5ErkJggg==" style="margin-bottom:-3px;" />&nbsp;</span></div><div style="width:45px;float:right;"><span title="EDIT" style="background-color:#007700;padding:1px;border:#F2F0EE outset 3px;border-radius:3px;cursor:default;" onclick="editWiki(\''+random_id+'\');">&nbsp;<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABbElEQVR42rWTO2vCUBTH/7FDhoAEbA0dBEHBRdz9DnXo4mQJwUmnDAHN0EDTJWPmOqibg9BFp3wFN10sGHETHwQE6VBLmnP7oAUfaaEHLtzD5fe759wHhz9EJpO5c8fj5xfA4n4Lx2Ixs9Vq3eq6jqfRSOcCw7UPPARr54egQqGAbreLTqeDeDwORVHQaDSgaZpJFcwjkYiUSCT2wvl8Hu12G4ZhYDAYQBAEVCoV3JRK96v12iCBL4oiPM87WHa9XofruvB9n1VCQlmWWfsnBQRPp1Nst1v0+33UajWYpgme508LCF4sFmx8wtRKsVik/LiA4OVyyeBer8dgy7LYgVL+we4X2LaNZrMJSZLgOM4XTJFMJjGbzY4LcrkchsMhm3+HQwkmkwnS6TSy2SzK5TJUVf3R2kkBLe52O6RSqb23EqqFY/EvgjnHcVI0Gg0l2Gw29CJXwfSCCc6Aq9f3z3QZykAbAtXgAz5S8gbiBb+FSaOmpAAAAABJRU5ErkJggg==" style="margin-bottom:-3px;" />&nbsp;</span></div><hr style="clear:both;position:relative;top:5px;" />';
+				document.getElementById(random_id).innerHTML=final;
+				document.getElementById('last_update').innerHTML=getUpdateDate();
+				editor_active=false;
+				document.getElementById('new').style.display='none';
+				visible1=1;
+				clearTempImages();
+				updateLocalStorage();
+			}
+			function mediaBufferAdd(data,count) {
+				var div = document.createElement("div");
+				div.style['width'] = '110px';
+				div.style['margin-right']='10px';
+				div.className = 'media_item';
+				div.style['float']='left';
+
+				var ta = document.createElement("textarea");
+				ta.id='media_lib_'+count;
+				ta.className='media_lib_item';
+				ta.style['width']='100px';
+				ta.style['height']='100px';
+				ta.style['font-size']='10px';
+
+				var view = document.createElement("button");
+				view.style['float']='right';
+				view.title = 'view';
+				view.className = 'view';
+				view.innerHTML = '-OO-';
+				view.onclick = function(){window.open(this.nextSibling.nextSibling.value);};
+				div.appendChild(view);
+
+				var remove = document.createElement("button");
+				remove.style['float']='right';
+				remove.title = 'remove';
+				remove.className = 'remove';
+				remove.innerHTML = 'x';
+				remove.onclick = function(){if(confirm('CAUTION!\nNumber of media items and media item references (\'[-MEDIA BUFFER ITEM-]\') must match after editing!\n\nProceed?')){document.getElementById('media_buffer').removeChild(div);}};
+				div.appendChild(remove);
+
+				if(data.indexOf('data:image/')>-1){
+					var imgDiv = document.createElement("div");
+					var img = document.createElement("img");
+					img.src = data;
+					img.style['max-width']='100px';
+					img.style['height-width']='100px';
+					imgDiv.appendChild(img);
+					div.appendChild(imgDiv);
+				}
+				ta.value=data;
+
+				div.appendChild(ta);
+				document.getElementById("media_buffer").appendChild(div);
+
+			}
+			function removeWiki(random_id){
+				var buffer_all=document.getElementById('nanowiki_panel').innerHTML.split('<!--~-->');
+				for(x=0;x<(buffer_all.length-1);x++){
+					if(buffer_all[x].indexOf('id="'+random_id+'"')>-1){
+						buffer_all.splice(x,1);
+						x=buffer_all.length;
+					}
+				}
+				document.getElementById('nanowiki_panel').innerHTML=buffer_all.join('<!--~-->');
+				updateLocalStorage();
+			}
+			function moveWiki(direction, random_id){
+				var buffer_all=document.getElementById('nanowiki_panel').innerHTML.split('<!--~-->');
+
+				var position;
+				var buffer;
+
+				for(x=0;x<(buffer_all.length-1);x++){
+					if(buffer_all[x].indexOf('id="'+random_id+'"')>-1){
+						position=x;
+						x=buffer_all.length;
+					}
+				}
+
+				if((direction) && (position<(buffer_all.length-2))){
+					buffer=buffer_all[position+1];
+					buffer_all[position+1]=buffer_all[position];
+					buffer_all[position]=buffer;
+				}else if((!direction) && (position>0)){
+					buffer=buffer_all[position-1];
+					buffer_all[position-1]=buffer_all[position];
+					buffer_all[position]=buffer;
+				}
+
+				document.getElementById('nanowiki_panel').innerHTML=buffer_all.join('<!--~-->');
+				updateLocalStorage();
+			}
+			function changeTitle(){
+				document.getElementById('page_title').innerHTML='<input id="page_title_edit" type="text" value="'+document.getElementById('page_title').innerHTML+'" style="width:250px;" onblur="document.getElementById(\'page_title\').innerHTML=this.value;document.title=this.value;document.getElementById(\'page_title\').ondblclick=function(){changeTitle();}" /><input type="button" value="&lt;" />';document.getElementById('page_title_edit').focus();
+				document.getElementById('page_title').ondblclick=function(){}
+			}
+			function tutorial(item){
+				if(item=='image'){
+					document.getElementById('tutorial_text').innerHTML='<strong>IMAGES</strong> (drag image from file system into black box below and copy WHOLE GENERATED TEXT into content area)<hr /><table><tr><td style="vertical-align:top;">SYNTAX:</td><td style="vertical-align:top; color:#555555;">&lt;img src="[lots-of-characters]" style="margin:5px; <span style="color:#ff0000;">width:[display-width]; float: [location-of-image-in-text]</span>" /&gt;</td></tr><tr><td style="vertical-align:top;">EXPLAINED:</td><td style="vertical-align:top; color:#555555;"><span style="color:#ff0000;">WIDTH</span> - forced img width in px or %, remove for full size<br /><span style="color:#ff0000;">FLOAT</span> - "left" or "right", lets text flow around img opposite side <a href="http://www.w3schools.com/cssref/pr_class_float.asp" target="_blank" title="Sample on the Internet">[?]</a>, remove if no text-embedding wanted.</td></tr><tr><td style="vertical-align:top;">EXAMPLES:</td><td style="vertical-align:top; color:#555555;">&lt;img src="data:image/png;base64,iVBORw0..." style="margin:5px; max-width:100%;" /&gt;<br />&lt;img src="data:image/gif;base64,R0lGODlh..." style="margin:5px; max-width:100%; max-width:100%; <span style="color:#ff0000;">width:200px; float:right;</span>" /&gt;<br />&lt;img src="data:image/jpeg;base64,/9j/4AAQSkZJRg..." style="margin:5px; max-width:100%; <span style="color:#ff0000;">width:25%; float:left;</span>" /&gt;</td></tr></table><br />';
+				}else if(item=='doc'){
+					document.getElementById('tutorial_text').innerHTML='<strong>DOCUMENTS/FILES</strong> (drag file from file system into black box below and copy WHOLE GENERATED TEXT into content area)<hr /><table><tr><td style="vertical-align:top;">SYNTAX:</td><td style="vertical-align:top; color:#555555;">&lt;a href="[lots-of-characters]" target="_blank"&gt;<span style="color:#ff0000;">label</span>&lt;/a&gt;</td></tr><tr><td style="vertical-align:top;">EXPLAINED:</td><td style="vertical-align:top; color:#555555;"><span style="color:#ff0000;">LABEL</span> - "clickable" content (text or image) linking the document or file</td></tr><tr><td style="vertical-align:top;">EXAMPLES:</td><td style="vertical-align:top; color:#555555;">&lt;a href="data:application/pdf;base64,JVBERi0..." target="_blank" &gt;<span style="color:#ff0000;">See Document (PDF)</span>&lt;/a&gt;<br />&lt;a href="data:audio/mpeg;base64,SUQzAw..." target="_blank" &gt;<span style="color:#ff0000;">&lt;img src="data:image/png;base64,iVBORw0..." style="margin:5px;" /&gt;</span>&lt;/a&gt;<br /></td></tr><tr><td style="vertical-align:top;">MORE INFO:</td><td style="vertical-align:top; color:#555555;">Keep file-size reasonable. Browser will "freeze" for a while, converting large files, then continue normal. For files &gt;10 MB, copy file into wiki directory and link like a web page, see {LINK}.</td></tr></table><br />';
+				}else if(item=='link'){
+					document.getElementById('tutorial_text').innerHTML='<strong>LINKS</strong> (copy syntax into content area and edit as needed)<hr /><table><tr><td style="vertical-align:top;">SYNTAX:</td><td style="vertical-align:top; color:#555555;">&lt;a href="<span style="color:#ff0000;">[page/URL]</span>" <span style="color:#ff0000;">target="_blank"</span>&gt;<span style="color:#ff0000;">label</span>&lt;/a&gt;</td></tr><tr><td style="vertical-align:top;">EXPLAINED:</td><td style="vertical-align:top; color:#555555;"><span style="color:#ff0000;">PAGE/URL</span> - linked resource: local page name (PAGE), fully qualified web address (URL), or filename (e.g. large document)<br /><span style="color:#ff0000;">TARGET="_BLANK"</span> - opens linked resource in new window, use for external web address or files only, remove for local pages (e.g. cross-references within wiki)<br /><span style="color:#ff0000;">LABEL</span> - "clickable" content (text or image) linking the resource</td></tr><tr><td style="vertical-align:top;">EXAMPLES:</td><td style="vertical-align:top; color:#555555;">&lt;a href="<span style="color:#ff0000;">page2.html</span>"&gt;<span style="color:#ff0000;">Next Page</span>&lt;/a&gt;<br />&lt;a href="<span style="color:#ff0000;">http://www.pbs.org/newshour</span>" <span style="color:#ff0000;">target="_blank"</span>&gt;<span style="color:#ff0000;">Go to PBS News</span>&lt;/a&gt;<br />&lt;a href="<span style="color:#ff0000;">LargeFile.pdf</span>" <span style="color:#ff0000;">target="_blank"</span>&gt;<span style="color:#ff0000;">-Click Here-</span>&lt;/a&gt;<br /></td></tr></table><br />';
+				}else if(item=='crypto'){
+					document.getElementById('tutorial_text').innerHTML='<strong>CRYPTO:</strong><hr /><table><tbody><tr><td style="vertical-align:top;" colspan="2"><input type="button" value=" - CLICK HERE TO ADD CRYPTO TEXT-BLOCK - " onclick="addCrypto();" /></td></tr><tr><td style="vertical-align:top;"><strong>EXPLAINED:</strong></td><td style="vertical-align: top;">Creates WEAKLY(!) encryptable text-block on the page. Encryption CAN be deciphered with some effort. This is protection against visibility and snooping, not serious theft. There is no way to retrieve a lost password. To crack, use trial and error. <table border="0" cellpadding="1" cellspacing="1"><tbody><tr><td style="vertical-align: top;"><strong>ENCRYPTION</strong><br /> - Enter secret content<br /> - Enter password<br /> - Press [encrypt]<br /> - Save page</td><td style="vertical-align: top;"><strong>DECRYPTION/EDITING</strong><br />- Enter password<br style="" />- Press [decrypt]<br /><br /> - Edit content, [encrypt], save page</td></tr></tbody></table></td></tr></tbody></table><br />';
+				}else if(item=='datetime'){
+					document.getElementById('tutorial_text').innerHTML='<strong>CURRENT DATE/TIME</strong> (just copy to where you need it)<hr />&nbsp;'+getUpdateDate()+'<br /><br />';
+				}else if(item=='close'){
+					document.getElementById('tutorial_text').innerHTML='&nbsp;';
+				}
+			}
+
+		</script>
+	</head>
+	<body cz-shortcut-listen="true">
+		<span style="font-size:24px;font-weight:bold;" id="page_title" ondblclick="changeTitle();">AstroShots Processing Note</span>
+		<div style="float:right; width:300px; text-align:right;">
+			<div id="localstorage_updated" style="width: 100px; display: inline; padding: 3px; color: rgb(255, 255, 255); background-color: rgb(0, 153, 0);" title="Store changes in BROWSER MEMORY of LOCAL DEVICE.">&nbsp;Memorize<span style="cursor:help;" onclick="alert('=== MEMORIZATON ===\nStores changes in BROWSER MEMORY of local device.\nMemory bank used is dependent on Wiki filename.\nWrite to FILE SYSTEM with black button (local copy).');">[?]</span>:<input type="checkbox" id="nanowiki_panel_autosave" style="vertical-align:middle;" onclick="updateLocalStorage();" checked="true">&nbsp;</div>&nbsp;<span title="Download a 'blank' copy" style="background-color:#D4D0C8;padding:1px;border:#F2F0EE outset 3px;border-radius:5px;cursor:default;"><a href="nanowiki.html" download="nanowiki_blank.html" style="text-decoration:none;color:#000000;cursor:default;">&nbsp;[+]&nbsp;</a></span>
+			<span title="Help" style="background-color:#D4D0C8;padding:1px;border:#F2F0EE outset 3px;border-radius:5px;color:#000000;cursor:default;" onclick="if(visible2){visible2=0;document.getElementById('help').style.display='none';this.innerHTML='&nbsp;???&nbsp;';}else{visible2=1;document.getElementById('help').style.display='block';this.innerHTML='&nbsp;-close-&nbsp;';}">&nbsp;???&nbsp;</span>
+			<span title="SAVE ALL CHANGES (OVERWRITE OLD FILE)" style="background-color:#111111;padding:1px;border:#F2F0EE outset 3px;border-radius:5px;cursor:default;"><a href="#" id="save" style="text-decoration:none;color:#ffffff; font-weight:bold;cursor:default;" onmouseover="this.href='data:text/json;charset=utf-8,'+escape('&lt;!DOCTYPE html&gt;&lt;html lang='+String.fromCharCode(34)+'en-US'+String.fromCharCode(34)+'&gt;'+document.getElementsByTagName('HTML')[0].innerHTML+'&lt;/html&gt;');" onmouseout="this.href='#';" download="-1-NOTE_astroshots-processing.html">&nbsp;=&gt;&nbsp;<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAJCAIAAAECyEFfAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAAOUlEQVR42k2MAQ4AIAgCsS/5V75bJDljc+DJRGbin126BpJ4eajgsDaW2r4XLeUli5JRiHl3f+6uHI8CSM+MQGJ9AAAAAElFTkSuQmCC">&nbsp;</a></span>
+			<div style="color:#aaaaaa; font-size:11px; padding-top:5px;">LATEST UPDATE: <span id="last_update">12/13/2026, 5:12:32 PM</span></div>
+		</div>
+		<div style="clear:both; display:none;" id="help">
+			WHAT IS THIS?<br>
+			=============<br>
+			NanoWiki is a documentation tool with a small footprint, extreme containment, and maximum portability, even when segments are isolated from a comprehensive constellation. Each element is as self-sustained as possible.<br>
+			Unlike most content managers, this documentation tool tries to embed as much content as possible into one file, not link resources, like images and/or supportive documents. Therefore these binary files are converted to text, using base64-conversion, then included into the content via straight HTML. The syntax for images, documents, and links is provided as templates, along with explanations and samples.<br>
+			<br>
+			<br>
+			HOW DOES IT WORK?<br>
+			=================<br>
+			CHANGE THE MAIN TITLE...<br>
+			of the documentation, by double-clicking on it.<br>
+			<br>
+			ADD ARTICLES...<br>
+			as needed, bring them into the right order, and save the whole page through the button in the upper left.<br>
+			<br>
+			EDIT ARTICLES...<br>
+			by double-clicking them. Then edit and save the whole page (again) with the button in the upper left. Get new images and documents posted, using the conversion tool in the [ADD] section.<br>
+			<br>
+			NO FONT-SIZE, BOLD, ITALIC, TABLES - NOTHING???<br>
+			Nope. Enjoy your own HTML-skills, almost everything is supported (but stay away from &lt;/textarea&gt; and JavaScript). This is intended to be as simple and bare-bones as possible.<br>
+			Templates for images and links (to files and pages) are included. Use CAPITALIZATION, +++ additional characters +++, and indentation for emphasis and organization. Worked for decades on a typewriter, works here too.<br>
+			<br>
+			AND NO 'UNDO...'<br>
+			In the text-box, right-click and choose UNDO, or press [CTRL]+[Z] / [CTRL]+[Y] for UNDO / REDO.<br>
+			If you messed up completely, deleted something, open the original you should overwrite after editing in a separate window and get the content from there (open the editor with a double-click).<br>
+			If you broke the system somehow, do not overwrite the previous version, simply re-load the page, and start over. If you overwrote the original already, get a backup.<br>
+			MAKE AND KEEP BACKUPS, they compress nicely and fast. Disciplin, people, this is meant to be small, simple, fast, portable, and independent, not fool or vilain proof.<br>
+			<br>
+			AND NO LOGIN/SECURITY...<br>
+			Not needed, only you (or your people) have write access to the files. You can write anything on a paper copy, doesn't change the original, neither other people's copies.<br>
+			<br>
+			<br>
+			HOW DO I SHARE MY DOCUMENTATION?<br>
+			================================<br>
+			Give others read access e.g. by posting the wiki on a web server or on a file-sharing platform, like Dropbox or Google Drive. Just find out how to "make file publicly accessible".<br>
+			Web servers or fully addressible platforms are (only) required to provide cross-linked multi-topic documentation sites instead of single documentation pages.<br>
+			Here is a handy <a href="https://www.warpsite.net/ducttapesolutions/nanowiki/handler.zip">notes file handler</a>, extract directly into directory with documentation notes on a PHP-enabled web server.<br>
+			<br>
+			<br>
+			ENJOY! - or improve...<br>
+			<br>
+		</div>
+		<hr style="clear:both;">
+		<!-- CONTENT PANEL START --><div id="nanowiki_panel"><div id="1990411231" style="border:#cccccc solid 1px; margin:5px; padding:5px; border-radius:5px;"><div class="title" id="title1990411231">To use in unified slideshow</div><div id="content1990411231">-----------------------GET SOURCE------------------------<br><br>GET [-original-] from DWARFLABS Infinity Lab (Stellar Studio), original, preprocessed as PNG, and with "Watermark" for image information<br><br>FILENAME-FORMAT: [YYYYMMDDhhmm]-[NOMENCLATURE]-[NICKNAME]-[FRAMES STACKED]-[ISO/GAIN]-[FRAME TIME (ss)]s-[FILTER (VIS/ASTRO/DUO)].png<br>FILENAME-SAMPLE: 202604152151-M44-Beehive Cluster-168-15-60s-Astro.png<br><br>GET [-original-] from DWARF, original stack, raw FITS<br><br>FILENAME-FORMAT: [YYYYMMDDhhmm]-[NOMENCLATURE]-[NICKNAME]-[FRAMES STACKED]-[ISO/GAIN]-[FRAME TIME (ss)]s-[FILTER (VIS/ASTRO/DUO)].FITS<br>FILENAME-SAMPLE: 202604152151-M44-Beehive Cluster-168-15-60s-Astro.png<br><br>USE TOOL: Astro Filename - 0-TOOL_astro-filename.html<br><br>----------------------ASTRO WIZARD------------------------<br><br>Export as PNG<br>"[-original-]" &gt;&gt;&gt; ASTRO WIZARD &gt;&gt;&gt; "[-original-]_AW.PNG"<br><br>Consider:<br>COSMIC CLARITY SUITE<br>- SetiAstroCosmicClarity<br>- SetiAstroCosmicClarity_SuperRes<br>- <br><br>--------------------IMAGE RESIZER-----------------------<br><br>Restore standard size from AW crop<br><br>&gt;&gt;&gt; "[-original-]_AW"<br><br>Adjust image size to fill frame, center if needed<br><br>Frame-Width: 3856<br>Frame-Height: 2180<br><br>"[-original-]_improved_AW" &gt;&gt;&gt; IMAGE RESIZER &gt;&gt;&gt; "[-original-]_AW_resized"<br><br>----------------------PHOTO IMPROVE-----------------------<br><br>Brightness: 150%<br>Contrast: 125%<br>Saturation: 100%<br>(ADJUST AS NEEDED)<br><br>"[-original-]_AW_resized" &gt;&gt;&gt; PHOTO IMPROVE &gt;&gt;&gt; "[-original-]_AW_resized_improved"<br><br>---------------------IMAGE ANNOTATE----------------------<br><br>&gt;&gt;&gt; "[-original-]_improved_SR_CC"<br><br>Canvas Height: 350 px<br>Font Size: 100 px<br>X-Offset: 50 px<br>Y-Offset: 125 px<br><br>ANNOTATION-LEFT (sample):<br>DWARF 3<br>2026.07.14 23:55 | 31.9<upper>o</upper> N 106.4<upper>o</upper> W<br><br>ANNOTATION-RIGHT (sample):<br>NGC 5907 | 252 frames<br>60s | 60 | Astro<br><br>"[-original-]_AW_resized_improved" &gt;&gt;&gt; IMAGE ANNOTATE &gt;&gt;&gt; "[-original-]_AW_resized_improved_annotated"<br><br>--------------------IMAGE RESIZER-----------------------<br><br>&gt;&gt;&gt; "[-original-]_AW_resized_improved"<br><br>Image-Width:9000px - or as needed<br><br>Frame-Width: 3856<br>Frame-Height: 2180<br><br>&gt;&gt;&gt; center, SHARPEN [x] Unsharp-Mask R:3 A:0.5<br><br>"[-original-]_AW_resized_improved" &gt;&gt;&gt; IMAGE RESIZER &gt;&gt;&gt; "[-original-]_AW_resized_improved_resized"<br><br>--------------------IMAGE ANNOTATE-----------------------<br><br>&gt;&gt;&gt; "[-original-]_AW_resized_improved_resized"<br><br>Canvas Height: 350 px<br>Font Size: 100 px<br>X-Offset: 15 px<br>Y-Offset: 100 px<br><br>ANNOTATION-LEFT (sample):<br>-MAGNIFIED/ROTATED-<br><br>ANNOTATION-RIGHT (sample):<br>NGC 5907<br>NEEDLE GALAXY<br><br>"[-original-][-original-]_AW_resized_improved_resized" &gt;&gt;&gt; IMAGE ANNOTATE &gt;&gt;&gt; "[-original-][-original-]_AW_resized_improved_resized_annotated"<br><br>---------------------SLIDER MAN------------------------<br><br>Add <br>- "[-original-]_AW_resized_improved_annotated"<br>- "[-original-]_AW_resized_improved_resized_annotated"<br></div><div style="clear:both;">&nbsp;</div><hr><div style="width:65px;float:left;"><span title="Move up" style="background-color:#000077;padding:1px;border:#F2F0EE outset 3px;border-radius:5px;cursor:default;" onclick="moveWiki(0,'1990411231');">&nbsp;<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAICAIAAAHNYULHAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAAdUlEQVR42m1NuQ2AMAw8sgNjsADL0FHTeQvkLZiAlJSpEYooMD2KMgQ4QUIgcc3Z99gACFwTlFm80qCTYal0LHSzUm0o0fQGmDcVETuXiOwZUtmKb8EiQdPcJucweIFQT3KmDEvInyj7bhn3OxHXfPDTevCvXjOnKXEFcZQuAAAAAElFTkSuQmCC">&nbsp;</span><span title="Move down" style="background-color:#000077;padding:1px;border:#F2F0EE outset 3px;border-radius:5px;cursor:default;" onclick="moveWiki(1,'1990411231');">&nbsp;<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAICAIAAAHNYULHAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAAZ0lEQVR42mNgYChnmHD7CgOQBlFgZjkTAxgwggVjgawC1cUgsXwVIKENkZmQBlLyHKoUCJBZaS5AKgCsohyoFGhqGpQsRxiPBpgYrNxvb9OD8wO2dWxLA7sBzDXY9t/plnVfwTEQBwBlXiHWjsWwaQAAAABJRU5ErkJggg==">&nbsp;</span></div><div style="width:45px;float:right;"><span title="REMOVE" style="background-color:#770000;padding:1px;border:#F2F0EE outset 3px;border-radius:3px;cursor:default;" onclick="if(confirm('DELETE?')){removeWiki('1990411231');}">&nbsp;<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAnUlEQVR42mNkwA12AbErlH0MiK2xKWLEophYADYUZsB/ICBJNyMjI4SC8mcDcQqJLpgL0gMzwMHd3X3/jh07iNLp4eHBsHPnTkcg8wCGAXFxcQyfP39mWL9+PZj9/v17hs2bNzOEhoYy/PjxA8zGawDUb6BAwckeNWDQGwCSfPXqFcO5c+fwsnEaQG5KlALii0AsQmQ+eAvERkD8CAD5O8gRRpPKTQAAAABJRU5ErkJggg==" style="margin-bottom:-3px;">&nbsp;</span></div><div style="width:45px;float:right;"><span title="EDIT" style="background-color:#007700;padding:1px;border:#F2F0EE outset 3px;border-radius:3px;cursor:default;" onclick="editWiki('1990411231');">&nbsp;<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABbElEQVR42rWTO2vCUBTH/7FDhoAEbA0dBEHBRdz9DnXo4mQJwUmnDAHN0EDTJWPmOqibg9BFp3wFN10sGHETHwQE6VBLmnP7oAUfaaEHLtzD5fe759wHhz9EJpO5c8fj5xfA4n4Lx2Ixs9Vq3eq6jqfRSOcCw7UPPARr54egQqGAbreLTqeDeDwORVHQaDSgaZpJFcwjkYiUSCT2wvl8Hu12G4ZhYDAYQBAEVCoV3JRK96v12iCBL4oiPM87WHa9XofruvB9n1VCQlmWWfsnBQRPp1Nst1v0+33UajWYpgme508LCF4sFmx8wtRKsVik/LiA4OVyyeBer8dgy7LYgVL+we4X2LaNZrMJSZLgOM4XTJFMJjGbzY4LcrkchsMhm3+HQwkmkwnS6TSy2SzK5TJUVf3R2kkBLe52O6RSqb23EqqFY/EvgjnHcVI0Gg0l2Gw29CJXwfSCCc6Aq9f3z3QZykAbAtXgAz5S8gbiBb+FSaOmpAAAAABJRU5ErkJggg==" style="margin-bottom:-3px;">&nbsp;</span></div><hr style="clear:both;position:relative;top:5px;"></div><!--~--><div id="1794426993" style="border:#cccccc solid 1px; margin:5px; padding:5px; border-radius:5px;"><div class="title" id="title1794426993">Star Reduction - GIMP</div><div id="content1794426993"><br>- SELECT BY COLOR TOOL (threshold ~35)<br>- Choose bright star<br>- Deselect protected area(s) with FREE-SELECT TOOL + [CTRL]<br>- GROW selection by 3px<br>- FEATHER selection by 5px<br>- FILTERS &gt;&gt; DISTORT &gt;&gt; VALUE PROPAGATE &gt;&gt; MODE DROP-DOWN &gt;&gt; "MORE BLACK"<br>- [CTRL]+[SHIFT]+[A]</div><div style="clear:both;">&nbsp;</div><hr><div style="width:65px;float:left;"><span title="Move up" style="background-color:#000077;padding:1px;border:#F2F0EE outset 3px;border-radius:5px;cursor:default;" onclick="moveWiki(0,'1794426993');">&nbsp;<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAICAIAAAHNYULHAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAAdUlEQVR42m1NuQ2AMAw8sgNjsADL0FHTeQvkLZiAlJSpEYooMD2KMgQ4QUIgcc3Z99gACFwTlFm80qCTYal0LHSzUm0o0fQGmDcVETuXiOwZUtmKb8EiQdPcJucweIFQT3KmDEvInyj7bhn3OxHXfPDTevCvXjOnKXEFcZQuAAAAAElFTkSuQmCC">&nbsp;</span><span title="Move down" style="background-color:#000077;padding:1px;border:#F2F0EE outset 3px;border-radius:5px;cursor:default;" onclick="moveWiki(1,'1794426993');">&nbsp;<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAICAIAAAHNYULHAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAAZ0lEQVR42mNgYChnmHD7CgOQBlFgZjkTAxgwggVjgawC1cUgsXwVIKENkZmQBlLyHKoUCJBZaS5AKgCsohyoFGhqGpQsRxiPBpgYrNxvb9OD8wO2dWxLA7sBzDXY9t/plnVfwTEQBwBlXiHWjsWwaQAAAABJRU5ErkJggg==">&nbsp;</span></div><div style="width:45px;float:right;"><span title="REMOVE" style="background-color:#770000;padding:1px;border:#F2F0EE outset 3px;border-radius:3px;cursor:default;" onclick="if(confirm('DELETE?')){removeWiki('1794426993');}">&nbsp;<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAnUlEQVR42mNkwA12AbErlH0MiK2xKWLEophYADYUZsB/ICBJNyMjI4SC8mcDcQqJLpgL0gMzwMHd3X3/jh07iNLp4eHBsHPnTkcg8wCGAXFxcQyfP39mWL9+PZj9/v17hs2bNzOEhoYy/PjxA8zGawDUb6BAwckeNWDQGwCSfPXqFcO5c+fwsnEaQG5KlALii0AsQmQ+eAvERkD8CAD5O8gRRpPKTQAAAABJRU5ErkJggg==" style="margin-bottom:-3px;">&nbsp;</span></div><div style="width:45px;float:right;"><span title="EDIT" style="background-color:#007700;padding:1px;border:#F2F0EE outset 3px;border-radius:3px;cursor:default;" onclick="editWiki('1794426993');">&nbsp;<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABbElEQVR42rWTO2vCUBTH/7FDhoAEbA0dBEHBRdz9DnXo4mQJwUmnDAHN0EDTJWPmOqibg9BFp3wFN10sGHETHwQE6VBLmnP7oAUfaaEHLtzD5fe759wHhz9EJpO5c8fj5xfA4n4Lx2Ixs9Vq3eq6jqfRSOcCw7UPPARr54egQqGAbreLTqeDeDwORVHQaDSgaZpJFcwjkYiUSCT2wvl8Hu12G4ZhYDAYQBAEVCoV3JRK96v12iCBL4oiPM87WHa9XofruvB9n1VCQlmWWfsnBQRPp1Nst1v0+33UajWYpgme508LCF4sFmx8wtRKsVik/LiA4OVyyeBer8dgy7LYgVL+we4X2LaNZrMJSZLgOM4XTJFMJjGbzY4LcrkchsMhm3+HQwkmkwnS6TSy2SzK5TJUVf3R2kkBLe52O6RSqb23EqqFY/EvgjnHcVI0Gg0l2Gw29CJXwfSCCc6Aq9f3z3QZykAbAtXgAz5S8gbiBb+FSaOmpAAAAABJRU5ErkJggg==" style="margin-bottom:-3px;">&nbsp;</span></div><hr style="clear:both;position:relative;top:5px;"></div><!--~--><div id="9973325114" style="border:#cccccc solid 1px; margin:5px; padding:5px; border-radius:5px;"><div class="title" id="title9973325114">Color Correction - GIMP</div><div id="content9973325114"><br>- HISTOGRAM visible<br>- Drop-down Mode RGB<br>- COLORS &gt;&gt; LEVELS<br>- CHANNEL &gt;&gt; RED/GREEN/BLUE &gt;&gt; adjust lower OUTPUT LEVEL to overlap in histogram<br>- CHANNEL &gt;&gt; VALUES &gt;&gt; adjust contrast<br> </div><div style="clear:both;">&nbsp;</div><hr><div style="width:65px;float:left;"><span title="Move up" style="background-color:#000077;padding:1px;border:#F2F0EE outset 3px;border-radius:5px;cursor:default;" onclick="moveWiki(0,'9973325114');">&nbsp;<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAICAIAAAHNYULHAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAAdUlEQVR42m1NuQ2AMAw8sgNjsADL0FHTeQvkLZiAlJSpEYooMD2KMgQ4QUIgcc3Z99gACFwTlFm80qCTYal0LHSzUm0o0fQGmDcVETuXiOwZUtmKb8EiQdPcJucweIFQT3KmDEvInyj7bhn3OxHXfPDTevCvXjOnKXEFcZQuAAAAAElFTkSuQmCC">&nbsp;</span><span title="Move down" style="background-color:#000077;padding:1px;border:#F2F0EE outset 3px;border-radius:5px;cursor:default;" onclick="moveWiki(1,'9973325114');">&nbsp;<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAICAIAAAHNYULHAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAAZ0lEQVR42mNgYChnmHD7CgOQBlFgZjkTAxgwggVjgawC1cUgsXwVIKENkZmQBlLyHKoUCJBZaS5AKgCsohyoFGhqGpQsRxiPBpgYrNxvb9OD8wO2dWxLA7sBzDXY9t/plnVfwTEQBwBlXiHWjsWwaQAAAABJRU5ErkJggg==">&nbsp;</span></div><div style="width:45px;float:right;"><span title="REMOVE" style="background-color:#770000;padding:1px;border:#F2F0EE outset 3px;border-radius:3px;cursor:default;" onclick="if(confirm('DELETE?')){removeWiki('9973325114');}">&nbsp;<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAnUlEQVR42mNkwA12AbErlH0MiK2xKWLEophYADYUZsB/ICBJNyMjI4SC8mcDcQqJLpgL0gMzwMHd3X3/jh07iNLp4eHBsHPnTkcg8wCGAXFxcQyfP39mWL9+PZj9/v17hs2bNzOEhoYy/PjxA8zGawDUb6BAwckeNWDQGwCSfPXqFcO5c+fwsnEaQG5KlALii0AsQmQ+eAvERkD8CAD5O8gRRpPKTQAAAABJRU5ErkJggg==" style="margin-bottom:-3px;">&nbsp;</span></div><div style="width:45px;float:right;"><span title="EDIT" style="background-color:#007700;padding:1px;border:#F2F0EE outset 3px;border-radius:3px;cursor:default;" onclick="editWiki('9973325114');">&nbsp;<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABbElEQVR42rWTO2vCUBTH/7FDhoAEbA0dBEHBRdz9DnXo4mQJwUmnDAHN0EDTJWPmOqibg9BFp3wFN10sGHETHwQE6VBLmnP7oAUfaaEHLtzD5fe759wHhz9EJpO5c8fj5xfA4n4Lx2Ixs9Vq3eq6jqfRSOcCw7UPPARr54egQqGAbreLTqeDeDwORVHQaDSgaZpJFcwjkYiUSCT2wvl8Hu12G4ZhYDAYQBAEVCoV3JRK96v12iCBL4oiPM87WHa9XofruvB9n1VCQlmWWfsnBQRPp1Nst1v0+33UajWYpgme508LCF4sFmx8wtRKsVik/LiA4OVyyeBer8dgy7LYgVL+we4X2LaNZrMJSZLgOM4XTJFMJjGbzY4LcrkchsMhm3+HQwkmkwnS6TSy2SzK5TJUVf3R2kkBLe52O6RSqb23EqqFY/EvgjnHcVI0Gg0l2Gw29CJXwfSCCc6Aq9f3z3QZykAbAtXgAz5S8gbiBb+FSaOmpAAAAABJRU5ErkJggg==" style="margin-bottom:-3px;">&nbsp;</span></div><hr style="clear:both;position:relative;top:5px;"></div><!--~--><div id="6966293740" style="border:#cccccc solid 1px; margin:5px; padding:5px; border-radius:5px;"><div class="title" id="title6966293740">Device List</div><div id="content6966293740">Dwarf 3|Nikon D610|Nikon P950 (2000mm equiv.)|Nikon P950 4x dig. zoom (8000mm equiv.)|Sarblue Mak70 + SVBONY105 ~ 131x magn.|Sarblue Mak70 + 2x Barlow + SVBONY105 ~ 262x magn.|Sarblue Mak70 + 5x Barlow + SVBONY105 ~ 657x magn.|Coronado PST + SVBONY105 ~ 52x magn.|Coronado PST + 2x Barlow + SVBONY105 ~ 104x magn.|Coronado PST + 5x Barlow + SVBONY105 ~ 263x magn.<br></div><div style="clear:both;">&nbsp;</div><hr><div style="width:65px;float:left;"><span title="Move up" style="background-color:#000077;padding:1px;border:#F2F0EE outset 3px;border-radius:5px;cursor:default;" onclick="moveWiki(0,'6966293740');">&nbsp;<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAICAIAAAHNYULHAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAAdUlEQVR42m1NuQ2AMAw8sgNjsADL0FHTeQvkLZiAlJSpEYooMD2KMgQ4QUIgcc3Z99gACFwTlFm80qCTYal0LHSzUm0o0fQGmDcVETuXiOwZUtmKb8EiQdPcJucweIFQT3KmDEvInyj7bhn3OxHXfPDTevCvXjOnKXEFcZQuAAAAAElFTkSuQmCC">&nbsp;</span><span title="Move down" style="background-color:#000077;padding:1px;border:#F2F0EE outset 3px;border-radius:5px;cursor:default;" onclick="moveWiki(1,'6966293740');">&nbsp;<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAICAIAAAHNYULHAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAAZ0lEQVR42mNgYChnmHD7CgOQBlFgZjkTAxgwggVjgawC1cUgsXwVIKENkZmQBlLyHKoUCJBZaS5AKgCsohyoFGhqGpQsRxiPBpgYrNxvb9OD8wO2dWxLA7sBzDXY9t/plnVfwTEQBwBlXiHWjsWwaQAAAABJRU5ErkJggg==">&nbsp;</span></div><div style="width:45px;float:right;"><span title="REMOVE" style="background-color:#770000;padding:1px;border:#F2F0EE outset 3px;border-radius:3px;cursor:default;" onclick="if(confirm('DELETE?')){removeWiki('6966293740');}">&nbsp;<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAnUlEQVR42mNkwA12AbErlH0MiK2xKWLEophYADYUZsB/ICBJNyMjI4SC8mcDcQqJLpgL0gMzwMHd3X3/jh07iNLp4eHBsHPnTkcg8wCGAXFxcQyfP39mWL9+PZj9/v17hs2bNzOEhoYy/PjxA8zGawDUb6BAwckeNWDQGwCSfPXqFcO5c+fwsnEaQG5KlALii0AsQmQ+eAvERkD8CAD5O8gRRpPKTQAAAABJRU5ErkJggg==" style="margin-bottom:-3px;">&nbsp;</span></div><div style="width:45px;float:right;"><span title="EDIT" style="background-color:#007700;padding:1px;border:#F2F0EE outset 3px;border-radius:3px;cursor:default;" onclick="editWiki('6966293740');">&nbsp;<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABbElEQVR42rWTO2vCUBTH/7FDhoAEbA0dBEHBRdz9DnXo4mQJwUmnDAHN0EDTJWPmOqibg9BFp3wFN10sGHETHwQE6VBLmnP7oAUfaaEHLtzD5fe759wHhz9EJpO5c8fj5xfA4n4Lx2Ixs9Vq3eq6jqfRSOcCw7UPPARr54egQqGAbreLTqeDeDwORVHQaDSgaZpJFcwjkYiUSCT2wvl8Hu12G4ZhYDAYQBAEVCoV3JRK96v12iCBL4oiPM87WHa9XofruvB9n1VCQlmWWfsnBQRPp1Nst1v0+33UajWYpgme508LCF4sFmx8wtRKsVik/LiA4OVyyeBer8dgy7LYgVL+we4X2LaNZrMJSZLgOM4XTJFMJjGbzY4LcrkchsMhm3+HQwkmkwnS6TSy2SzK5TJUVf3R2kkBLe52O6RSqb23EqqFY/EvgjnHcVI0Gg0l2Gw29CJXwfSCCc6Aq9f3z3QZykAbAtXgAz5S8gbiBb+FSaOmpAAAAABJRU5ErkJggg==" style="margin-bottom:-3px;">&nbsp;</span></div><hr style="clear:both;position:relative;top:5px;"></div><!--~--><div id="7413743379" style="border:#cccccc solid 1px; margin:5px; padding:5px; border-radius:5px;"><div class="title" id="title7413743379">Location List</div><div id="content7413743379">31.9yyy N 106.4yyy W - HOME|31.8yyy N 104.9yyy W - Container, Guadalupe Mountains<br><br></div><div style="clear:both;">&nbsp;</div><hr><div style="width:65px;float:left;"><span title="Move up" style="background-color:#000077;padding:1px;border:#F2F0EE outset 3px;border-radius:5px;cursor:default;" onclick="moveWiki(0,'7413743379');">&nbsp;<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAICAIAAAHNYULHAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAAdUlEQVR42m1NuQ2AMAw8sgNjsADL0FHTeQvkLZiAlJSpEYooMD2KMgQ4QUIgcc3Z99gACFwTlFm80qCTYal0LHSzUm0o0fQGmDcVETuXiOwZUtmKb8EiQdPcJucweIFQT3KmDEvInyj7bhn3OxHXfPDTevCvXjOnKXEFcZQuAAAAAElFTkSuQmCC">&nbsp;</span><span title="Move down" style="background-color:#000077;padding:1px;border:#F2F0EE outset 3px;border-radius:5px;cursor:default;" onclick="moveWiki(1,'7413743379');">&nbsp;<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAICAIAAAHNYULHAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAAZ0lEQVR42mNgYChnmHD7CgOQBlFgZjkTAxgwggVjgawC1cUgsXwVIKENkZmQBlLyHKoUCJBZaS5AKgCsohyoFGhqGpQsRxiPBpgYrNxvb9OD8wO2dWxLA7sBzDXY9t/plnVfwTEQBwBlXiHWjsWwaQAAAABJRU5ErkJggg==">&nbsp;</span></div><div style="width:45px;float:right;"><span title="REMOVE" style="background-color:#770000;padding:1px;border:#F2F0EE outset 3px;border-radius:3px;cursor:default;" onclick="if(confirm('DELETE?')){removeWiki('7413743379');}">&nbsp;<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAnUlEQVR42mNkwA12AbErlH0MiK2xKWLEophYADYUZsB/ICBJNyMjI4SC8mcDcQqJLpgL0gMzwMHd3X3/jh07iNLp4eHBsHPnTkcg8wCGAXFxcQyfP39mWL9+PZj9/v17hs2bNzOEhoYy/PjxA8zGawDUb6BAwckeNWDQGwCSfPXqFcO5c+fwsnEaQG5KlALii0AsQmQ+eAvERkD8CAD5O8gRRpPKTQAAAABJRU5ErkJggg==" style="margin-bottom:-3px;">&nbsp;</span></div><div style="width:45px;float:right;"><span title="EDIT" style="background-color:#007700;padding:1px;border:#F2F0EE outset 3px;border-radius:3px;cursor:default;" onclick="editWiki('7413743379');">&nbsp;<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABbElEQVR42rWTO2vCUBTH/7FDhoAEbA0dBEHBRdz9DnXo4mQJwUmnDAHN0EDTJWPmOqibg9BFp3wFN10sGHETHwQE6VBLmnP7oAUfaaEHLtzD5fe759wHhz9EJpO5c8fj5xfA4n4Lx2Ixs9Vq3eq6jqfRSOcCw7UPPARr54egQqGAbreLTqeDeDwORVHQaDSgaZpJFcwjkYiUSCT2wvl8Hu12G4ZhYDAYQBAEVCoV3JRK96v12iCBL4oiPM87WHa9XofruvB9n1VCQlmWWfsnBQRPp1Nst1v0+33UajWYpgme508LCF4sFmx8wtRKsVik/LiA4OVyyeBer8dgy7LYgVL+we4X2LaNZrMJSZLgOM4XTJFMJjGbzY4LcrkchsMhm3+HQwkmkwnS6TSy2SzK5TJUVf3R2kkBLe52O6RSqb23EqqFY/EvgjnHcVI0Gg0l2Gw29CJXwfSCCc6Aq9f3z3QZykAbAtXgAz5S8gbiBb+FSaOmpAAAAABJRU5ErkJggg==" style="margin-bottom:-3px;">&nbsp;</span></div><hr style="clear:both;position:relative;top:5px;"></div><!--~--><div id="7940979349" style="border:#cccccc solid 1px; margin:5px; padding:5px; border-radius:5px;"><div class="title" id="title7940979349">Common Solar Details</div><div id="content7940979349">Moon: AD 31' | Mv -12.9<br>Sun: AD 32' | Mv -26.74<br>Saturn: AD 0.73' | Mv 0.46<br>Jupiter: AD 0.78' | Mv -2.7<br>Mars: AD 0.29' | Mv -2.0</div><div style="clear:both;">&nbsp;</div><hr><div style="width:65px;float:left;"><span title="Move up" style="background-color:#000077;padding:1px;border:#F2F0EE outset 3px;border-radius:5px;cursor:default;" onclick="moveWiki(0,'7940979349');">&nbsp;<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAICAIAAAHNYULHAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAAdUlEQVR42m1NuQ2AMAw8sgNjsADL0FHTeQvkLZiAlJSpEYooMD2KMgQ4QUIgcc3Z99gACFwTlFm80qCTYal0LHSzUm0o0fQGmDcVETuXiOwZUtmKb8EiQdPcJucweIFQT3KmDEvInyj7bhn3OxHXfPDTevCvXjOnKXEFcZQuAAAAAElFTkSuQmCC">&nbsp;</span><span title="Move down" style="background-color:#000077;padding:1px;border:#F2F0EE outset 3px;border-radius:5px;cursor:default;" onclick="moveWiki(1,'7940979349');">&nbsp;<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAICAIAAAHNYULHAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAAZ0lEQVR42mNgYChnmHD7CgOQBlFgZjkTAxgwggVjgawC1cUgsXwVIKENkZmQBlLyHKoUCJBZaS5AKgCsohyoFGhqGpQsRxiPBpgYrNxvb9OD8wO2dWxLA7sBzDXY9t/plnVfwTEQBwBlXiHWjsWwaQAAAABJRU5ErkJggg==">&nbsp;</span></div><div style="width:45px;float:right;"><span title="REMOVE" style="background-color:#770000;padding:1px;border:#F2F0EE outset 3px;border-radius:3px;cursor:default;" onclick="if(confirm('DELETE?')){removeWiki('7940979349');}">&nbsp;<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAnUlEQVR42mNkwA12AbErlH0MiK2xKWLEophYADYUZsB/ICBJNyMjI4SC8mcDcQqJLpgL0gMzwMHd3X3/jh07iNLp4eHBsHPnTkcg8wCGAXFxcQyfP39mWL9+PZj9/v17hs2bNzOEhoYy/PjxA8zGawDUb6BAwckeNWDQGwCSfPXqFcO5c+fwsnEaQG5KlALii0AsQmQ+eAvERkD8CAD5O8gRRpPKTQAAAABJRU5ErkJggg==" style="margin-bottom:-3px;">&nbsp;</span></div><div style="width:45px;float:right;"><span title="EDIT" style="background-color:#007700;padding:1px;border:#F2F0EE outset 3px;border-radius:3px;cursor:default;" onclick="editWiki('7940979349');">&nbsp;<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABbElEQVR42rWTO2vCUBTH/7FDhoAEbA0dBEHBRdz9DnXo4mQJwUmnDAHN0EDTJWPmOqibg9BFp3wFN10sGHETHwQE6VBLmnP7oAUfaaEHLtzD5fe759wHhz9EJpO5c8fj5xfA4n4Lx2Ixs9Vq3eq6jqfRSOcCw7UPPARr54egQqGAbreLTqeDeDwORVHQaDSgaZpJFcwjkYiUSCT2wvl8Hu12G4ZhYDAYQBAEVCoV3JRK96v12iCBL4oiPM87WHa9XofruvB9n1VCQlmWWfsnBQRPp1Nst1v0+33UajWYpgme508LCF4sFmx8wtRKsVik/LiA4OVyyeBer8dgy7LYgVL+we4X2LaNZrMJSZLgOM4XTJFMJjGbzY4LcrkchsMhm3+HQwkmkwnS6TSy2SzK5TJUVf3R2kkBLe52O6RSqb23EqqFY/EvgjnHcVI0Gg0l2Gw29CJXwfSCCc6Aq9f3z3QZykAbAtXgAz5S8gbiBb+FSaOmpAAAAABJRU5ErkJggg==" style="margin-bottom:-3px;">&nbsp;</span></div><hr style="clear:both;position:relative;top:5px;"></div><!--~--><div id="1262860863" style="border:#cccccc solid 1px; margin:5px; padding:5px; border-radius:5px;"><div class="title" id="title1262860863">Icons/Titles</div><div id="content1262860863">Widefield<br>data:image/png;base64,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<br><br>Detail<br>data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEBLAEsAAD/4QCiRXhpZgAASUkqAAgAAAADAA4BAgBYAAAAMgAAABoBBQABAAAAigAAABsBBQABAAAAkgAAAAAAAABTZWFyY2ggaWNvbiBvZiBtYWduaWZpZXIuIFZlY3RvciBzeW1ib2wgZm9yIGludGVybmV0IHNlYXJjaCBlbmdpbmUgb3Igd2ViIGJyb3dzZXIgZGVzaWduLAEAAAEAAAAsAQAAAQAAAP/hBcdodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+Cjx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iPgoJPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4KCQk8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIiB4bWxuczpwaG90b3Nob3A9Imh0dHA6Ly9ucy5hZG9iZS5jb20vcGhvdG9zaG9wLzEuMC8iIHhtbG5zOklwdGM0eG1wQ29yZT0iaHR0cDovL2lwdGMub3JnL3N0ZC9JcHRjNHhtcENvcmUvMS4wL3htbG5zLyIgICB4bWxuczpHZXR0eUltYWdlc0dJRlQ9Imh0dHA6Ly94bXAuZ2V0dHlpbWFnZXMuY29tL2dpZnQvMS4wLyIgeG1sbnM6ZGM9Imh0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvIiB4bWxuczpwbHVzPSJodHRwOi8vbnMudXNlcGx1cy5vcmcvbGRmL3htcC8xLjAvIiAgeG1sbnM6aXB0Y0V4dD0iaHR0cDovL2lwdGMub3JnL3N0ZC9JcHRjNHhtcEV4dC8yMDA4LTAyLTI5LyIgeG1sbnM6eG1wUmlnaHRzPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvcmlnaHRzLyIgcGhvdG9zaG9wOkNyZWRpdD0iR2V0dHkgSW1hZ2VzIiBHZXR0eUltYWdlc0dJRlQ6QXNzZXRJRD0iMTA0MjUyODQ4MCIgeG1wUmlnaHRzOldlYlN0YXRlbWVudD0iaHR0cHM6Ly93d3cuaXN0b2NrcGhvdG8uY29tL2xlZ2FsL2xpY2Vuc2UtYWdyZWVtZW50P3V0bV9tZWRpdW09b3JnYW5pYyZhbXA7dXRtX3NvdXJjZT1nb29nbGUmYW1wO3V0bV9jYW1wYWlnbj1pcHRjdXJsIiBwbHVzOkRhdGFNaW5pbmc9Imh0dHA6Ly9ucy51c2VwbHVzLm9yZy9sZGYvdm9jYWIvRE1JLVBST0hJQklURUQtRVhDRVBUU0VBUkNIRU5HSU5FSU5ERVhJTkciID4KPGRjOmNyZWF0b3I+PHJkZjpTZXE+PHJkZjpsaT5BdmVjdG9yPC9yZGY6bGk+PC9yZGY6U2VxPjwvZGM6Y3JlYXRvcj48ZGM6ZGVzY3JpcHRpb24+PHJkZjpBbHQ+PHJkZjpsaSB4bWw6bGFuZz0ieC1kZWZhdWx0Ij5TZWFyY2ggaWNvbiBvZiBtYWduaWZpZXIuIFZlY3RvciBzeW1ib2wgZm9yIGludGVybmV0IHNlYXJjaCBlbmdpbmUgb3Igd2ViIGJyb3dzZXIgZGVzaWduPC9yZGY6bGk+PC9yZGY6QWx0PjwvZGM6ZGVzY3JpcHRpb24+CjxwbHVzOkxpY2Vuc29yPjxyZGY6U2VxPjxyZGY6bGkgcmRmOnBhcnNlVHlwZT0nUmVzb3VyY2UnPjxwbHVzOkxpY2Vuc29yVVJMPmh0dHBzOi8vd3d3LmlzdG9ja3Bob3RvLmNvbS9waG90by9saWNlbnNlLWdtMTA0MjUyODQ4MC0/dXRtX21lZGl1bT1vcmdhbmljJmFtcDt1dG1fc291cmNlPWdvb2dsZSZhbXA7dXRtX2NhbXBhaWduPWlwdGN1cmw8L3BsdXM6TGljZW5zb3JVUkw+PC9yZGY6bGk+PC9yZGY6U2VxPjwvcGx1czpMaWNlbnNvcj4KCQk8L3JkZjpEZXNjcmlwdGlvbj4KCTwvcmRmOlJERj4KPC94OnhtcG1ldGE+Cjw/eHBhY2tldCBlbmQ9InciPz4K/+0AnlBob3Rvc2hvcCAzLjAAOEJJTQQEAAAAAACCHAFaAAMbJUccAlAAB0F2ZWN0b3IcAngAWFNlYXJjaCBpY29uIG9mIG1hZ25pZmllci4gVmVjdG9yIHN5bWJvbCBmb3IgaW50ZXJuZXQgc2VhcmNoIGVuZ2luZSBvciB3ZWIgYnJvd3Nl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hJPQgJjQm90x2DhTBKjoIzqmy/w/ngqh2ZU8whgNd/TJ5TDedeBYwU2LIKfSxGwjnLwFeUKIZUrZ/h/PBVDMyp5gUFuYHBTwf1yOJOGm3lJPPJlwRQ2MmofywOzOhN0v4oa7hxh/PBVDMyp5lPdoY6qMEsDApStXJXzyRXzIJj7qEgTrXcixexnfCJjSHE1n+oQCoP5q2OzOhN8v44a7hxh/PBVDcyp9CDszoTfL+OGu4cYfzwVQWMqfQg7M6E3y/jhruHCH88FUFjKn0IMzOhNsv44a7hwB/PBVBQyh9CDMzoTDL+OGu4fAfzgVQUMofQgnM6Ewy/jhruHwH86FUFDKH0IJzOhMEv44a7h8B/OhVARyx9CCQzoTAL+OGu4dQfzoVQE8sfQgFM6E2C/jhruHEH86zQE8sfQgEM4E2C/jxruIzbYjA3H0KBLOBNgv40a25IhSZx09CgTzoTaL+NGts80OtPQwA88Eyi/jRrZIMRnKYeiAB54IuOxQiMwpbAQkvQw/UCDqSZeiijkMQlOwWID/AH6//9oADAMBAAIAAwAAABA0000iCAQCt/t/tv8A/wC223//APtv9vt0iQQCCmmmkmm00iCAQGv9vtv/ALbb/wD/APttv/t/t92mQQCCmmmmk00yCCQ0vv8Ab/bf/wC22222/wDtv/t9vukQSCCmmmm00wCCA19vt/t/tt//AP8A/wD/ALbf/b/b7/NMgggppptNEEghp/fb7f7b/wC2222223/23+3+/wB90iCCCmmk0wQCGvvt/v8Ab/7f+2SSS227b/bfb/ffdogggppNEEAhr77/AH+3+39kkttttsklv2/2+33++6YIIKbTBAIa+++32/3/AJLbJJJJJJbZJbt/v99vvuiCCCmiCCGvvvv9/v5LZJLbZJLbbJLZLdvt9/vvuiCCCiCCGv8Ab77fbyWyWySS222SSWySyW7/AH2+++aYIIIIIa/2++/38tksktskkkkktklslks33++++6IIIIIa+2+++30slktkktttttsktktkst32++++zBBAIa+++++3lkslsltkkkkkklskslssl32+++/TBBBCe++++/lkstksm2/9klttklslkslln2++/wB0wQQ3vvvvv5ZZLJegAAAAlbJJbZLZLLJZZ99vt90QQV/vvvv5ZZLJgAAAAAAQkSTJbJZLJZZZ99998mCE9vvvt5ZZZeAAAAAAAAAUACRLZLLJZZd9999uiGt99995ZZZcAAAAAAAAAAQ2gSJZLLJZZd999vkiv99999ZZZEAAACA2wQAAASmwCZbLLJJZd9vvv03vv999ZZZEAACG0m2m2AAACk2ARLLLLLLPvvv91/vvvvJZJcAASmm0k220gAAS0mgRLLLLLLvvt9+t9vvvLLLeAAC00QAACAkgAAS0mwRLLLLLJ999/v8Afff6yy2AAAttAAAAAEFMAABNpsEWyySWWffb777/AH3lksmABLaAAIJIAAAAAAJTabRFlllll+++32+++1llkAALTQBLYAAIBBAAABSaaBFllksu+/3332+8slkwAJSSBTQJIBIAAIABDSaaIlksssn33++333sssiABaaTRQIAJIJJAIAADTaaIsssll3+++++31kstAACaTTRIBJAAAJJAAJTTTQMsllku+/332+8llkoABTTTRIBIAAAAAAABITTTRFlkssv33+/33ssluABDTTQIBABJJJIBIAAKaaaBksstl2++2+/1ksswAKaaYIBAJIAABJBAAIKaaaIstlks+3332+tlkuAAaaaIBAJIAAAAJIABBDTTRFlkstn3++/3ksslwADTTBBIJAAAAAAIAABBaTSBssslk++/2+8lksuABKaQIIBAAAAAABAAIIKaaaMtlksv33+33sslkwAISYIJBIAAAAAAAABBBDTTRFkstl2+/wDvtZbLJQAC00QQCAAAAAAAAACAQGmmiLJZZLN9/wDfayWWWgABpoggEAAAAAAAgAEggtNNMWWSyWb7/wC+1ksslQABTRBAIAAAAAAIAAJBBKaaMsslku33/wB9rJZZLAASmiCAQAAAAAAQACSCCU00ZZZLJZvv/vtZLLJYgAQ0QQCAAAAAASAACQQSmmnLLJZLt9/99rJZZbWAAQiCAQAAAAACAAQQCC000RZbLJZvv/vvZbLLIUAAAQSCQAAAACAASCCCGmmiLJZbLN9/t97LJZZQgAAQAQSAAAAQAAAAQQU000RZLLZfvv8Ab7yWSyygsAAAAgEgAAkgAAAkAgpppoyWWSy/ff77eWyyWUFMAAAEkEgAgAAAAgAghppoiyyWWT7/AH33+slllsIaAAAABIAAAAAABAABTTTRFlksln2+2++1lkssoKaAAAAAAAAABAJAAJDSaaMsllks/wB9v995LLZZQU22AAAAAAAASCAAACGmmiLLLJZfvvt9/vrJZZZQU00QAAAAACAAQAAACG00RZZLLJ99v/vv9ZZLLKCE00yQACASSSQQAAAAU0RZZZZLPt9/v995LLLLKCm002CQACSQACCAAAAWCLLJZZfvvtt99vrLJZZYCmk0mgSQAACSASAAAAGLLLLJZ99vt/vvvJZZZZQSmk2mwACSSACUmAAACdZZLLLvt9//AL7feWWSSWUEptNpNsgAAlpNpgAAAmWWWSz777f7fffeSyyyyUEptJtpJkkJJtJtAAAAiWWWXfb77bffb76yyyyyUApNpJtttttpJtNAAAACSWWfffb7Pb7776yyyyyUAtJtJJJJJJtpNhAAAACyy7fffbtb7777ySSyy2UgFpNttpttpJtAlgAAAmyz777fJN7/AH331lksstkoALSSSSSSbaBIloAAAKs++++3SK/33331lksslktABLbbbbaAJEtkoAAAM+2++/TIb333331lkstlslpACAAQAJMlslkgAAAn333+6IIT33333lksslktsktJdpJMktktllgABf33326YBDX+++33lkslksktskkkkktslslktiBd33336YJBDW+++331sslslsktttttkktkslksln3333zRIBBDe+++330slktkttkkkkltklktlss333233RBBAIK+++/338tksktkktttkklslslku/332/3TBBIIIae++332+lslskttkkttkktkslu+332+3TBBAYIIa+++33+3ktklskkkkkltklkt2+332+3TBBBaIIIK++/32/38ktkkttttsklslu32+3333TAIIaaIIIK++32+3+38kttskkttskt2/wB/v9990wCCGmmiCCGn99/v9v8Ab/2SSSSSSW3b/wC32+333TAIIKaaaIIIDX32+3+3/wBtv/7/AP8A+2/+3+3+/wB90wCCCmmmmiCCQ19vt9v/ALb/AP2222//APtv9v8Ab77tEEggptpppoggENr7/b/b/wC22222223/ANt/t9/ukQQCGmkmmmmiCQQGt9/t/wDbf/8A/wD/AP8A+23+2+33aZBBIaaTSaaaaJBAIDX+3+3/APtttttt/wD7b/f7NIgkEFptNJNNNNMAgEglP7f7b/8A/wBtv/8A/wC2/wB/s0CASCE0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<br><br>Astro-Slides [Season] [Year]<br>data:image/png;base64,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<br><br></div><div style="clear:both;">&nbsp;</div><hr><div style="width:65px;float:left;"><span title="Move up" style="background-color:#000077;padding:1px;border:#F2F0EE outset 3px;border-radius:5px;cursor:default;" onclick="moveWiki(0,'1262860863');">&nbsp;<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAICAIAAAHNYULHAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAAdUlEQVR42m1NuQ2AMAw8sgNjsADL0FHTeQvkLZiAlJSpEYooMD2KMgQ4QUIgcc3Z99gACFwTlFm80qCTYal0LHSzUm0o0fQGmDcVETuXiOwZUtmKb8EiQdPcJucweIFQT3KmDEvInyj7bhn3OxHXfPDTevCvXjOnKXEFcZQuAAAAAElFTkSuQmCC">&nbsp;</span><span title="Move down" style="background-color:#000077;padding:1px;border:#F2F0EE outset 3px;border-radius:5px;cursor:default;" onclick="moveWiki(1,'1262860863');">&nbsp;<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAICAIAAAHNYULHAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAAZ0lEQVR42mNgYChnmHD7CgOQBlFgZjkTAxgwggVjgawC1cUgsXwVIKENkZmQBlLyHKoUCJBZaS5AKgCsohyoFGhqGpQsRxiPBpgYrNxvb9OD8wO2dWxLA7sBzDXY9t/plnVfwTEQBwBlXiHWjsWwaQAAAABJRU5ErkJggg==">&nbsp;</span></div><div style="width:45px;float:right;"><span title="REMOVE" style="background-color:#770000;padding:1px;border:#F2F0EE outset 3px;border-radius:3px;cursor:default;" onclick="if(confirm('DELETE?')){removeWiki('1262860863');}">&nbsp;<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAnUlEQVR42mNkwA12AbErlH0MiK2xKWLEophYADYUZsB/ICBJNyMjI4SC8mcDcQqJLpgL0gMzwMHd3X3/jh07iNLp4eHBsHPnTkcg8wCGAXFxcQyfP39mWL9+PZj9/v17hs2bNzOEhoYy/PjxA8zGawDUb6BAwckeNWDQGwCSfPXqFcO5c+fwsnEaQG5KlALii0AsQmQ+eAvERkD8CAD5O8gRRpPKTQAAAABJRU5ErkJggg==" style="margin-bottom:-3px;">&nbsp;</span></div><div style="width:45px;float:right;"><span title="EDIT" style="background-color:#007700;padding:1px;border:#F2F0EE outset 3px;border-radius:3px;cursor:default;" onclick="editWiki('1262860863');">&nbsp;<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABbElEQVR42rWTO2vCUBTH/7FDhoAEbA0dBEHBRdz9DnXo4mQJwUmnDAHN0EDTJWPmOqibg9BFp3wFN10sGHETHwQE6VBLmnP7oAUfaaEHLtzD5fe759wHhz9EJpO5c8fj5xfA4n4Lx2Ixs9Vq3eq6jqfRSOcCw7UPPARr54egQqGAbreLTqeDeDwORVHQaDSgaZpJFcwjkYiUSCT2wvl8Hu12G4ZhYDAYQBAEVCoV3JRK96v12iCBL4oiPM87WHa9XofruvB9n1VCQlmWWfsnBQRPp1Nst1v0+33UajWYpgme508LCF4sFmx8wtRKsVik/LiA4OVyyeBer8dgy7LYgVL+we4X2LaNZrMJSZLgOM4XTJFMJjGbzY4LcrkchsMhm3+HQwkmkwnS6TSy2SzK5TJUVf3R2kkBLe52O6RSqb23EqqFY/EvgjnHcVI0Gg0l2Gw29CJXwfSCCc6Aq9f3z3QZykAbAtXgAz5S8gbiBb+FSaOmpAAAAABJRU5ErkJggg==" style="margin-bottom:-3px;">&nbsp;</span></div><hr style="clear:both;position:relative;top:5px;"></div><!--~--></div><!-- CONTENT PANEL END -->
+
+		<hr>
+		<div style="background-color:#cccccc; margin:5px; padding:5px; border-radius:5px;">
+			<div>
+				&nbsp;<span class="title" onclick="if(!visible1){document.getElementById('new').style.display='block';visible1=1;clearTempImages();}else{clearTempImages();document.getElementById('new').style.display='none';visible1=0;}" style="cursor:pointer;">[+]</span><br>
+			</div>
+			<div id="new" style="text-align: center; display: none;">
+				<input id="new_title" class="title" style="width:99%" value="[title]" onfocus="if(this.value=='[title]'){this.value='';}" onblur="if(this.value==''){this.value='[title]';}" type="text">
+				<textarea id="new_content" style="width:99%; height:200px;" onfocus="if(this.value=='[content]'){this.value='';}" onblur="if(this.value==''){this.value='[content]';}">[content]</textarea><br>
+				<span style="cursor:pointer;color:#009900;" onclick="addShowHide();">[^ COLLAPSED SEGMENT]</span><span style="cursor:pointer;color:#009900;" onclick="addEmailReply();">[^ EMAIL-REPLY BUTTON]</span><span style="cursor:pointer;color:#009900;" onclick="addInstantNotesTable();">[^ INSTANT NOTES TABLE]</span><br><span style="font-size:11px; color:#777777;">TEMPLATES (click for info):<br><span onclick="tutorial('image');" style="cursor:pointer;">{IMG}</span> <span onclick="tutorial('doc');" style="cursor:pointer;">{DOC}</span> <span onclick="tutorial('link');" style="cursor:pointer;">{LINK}</span> <span onclick="tutorial('crypto');" style="cursor:pointer;">{CRYPTO BLOCK}</span> <span onclick="tutorial('datetime');" style="cursor:pointer;">{DATE/TIME}</span> <span onclick="tutorial('close');" style="cursor:pointer;">{-close-}</span> </span>
+				<div id="tutorial_text" style="text-align:left; border:#555555 solid 1px; border-radius: 5px; padding:5px; margin:5px;">&nbsp;</div><br>
+				<input style="width:99%; background-color:#007700; color:#ffffff;" value="-ADD-" onclick="addWiki(document.getElementById('new_title').value,document.getElementById('new_content').value);visible1=0;" type="button">
+				<div style="text-align:center;margin-top:5px;">
+					<div style="width:115px;text-align:center;margin:auto;">
+						<div id="dropper" style="width:100px; text-align:center; font-size:10px; padding:10px 0; border-radius:10px; border:#333333 inset 7px; background-color:#333333; color:#ffffff;">DRAG IMAGES AND OTHER FILES HERE</div>
+							<div id="results"></div>
+					</div>
+					<div style="text-align:center;margin-top:5px;">
+						OR: <input id="b64s" onchange="b64FileSelect(this.files[0]);" type="file"><span id="b64"></span>
+					</div>
+					<hr>
+					<div style="font-family:sans-serif; font-size:12px;">RESIZER - Dimension: <input type="number" id="image_resizer_dim" style="width:50px;" value="200" onchange="document.getElementById('image_resizer_dim_slide').value=this.value;imageResizerResize(this.value);">px <input value="200" id="image_resizer_dim_slide" type="range" min="0" max="1000" onchange="document.getElementById('image_resizer_dim').value=this.value;imageResizerResize(document.getElementById('image_resizer_dim').value);"><br>
+						<input type="file" id="file" onchange="var reader=new FileReader();reader.readAsDataURL(this.files[0]);reader.onload=function(){document.querySelector('#image_resizer_org').src=reader.result;setTimeout('imageResizerResize(document.getElementById(\'image_resizer_dim\').value);',100);}"> -
+						<input value="x" onclick="if(document.querySelector('#file').files[0]){document.querySelector('#image_resizer_dim').value='200';document.querySelector('#image_resizer_dim_slide').value='200';document.querySelector('#image_resizer_org').src='';imageResizerResize('200');document.querySelector('#b64r').innerHTML='';document.querySelector('#b64').innerHTML='';document.querySelector('#file').value='';}" type="button"><br>
+						<img id="image_resizer_org" src="" style="position:absolute;top:-10000px;left:-10000px;">
+						<div style="text-align:center;"><canvas id="image_resizer_resized" width="200" height="200" style="border:#000000 solid 1px;"></canvas></div><span id="b64r"></span>
+					</div>
+					<fieldset><legend>[MEDIA BUFFER]</legend>
+					<div id="media_buffer"></div>
+					</fieldset>
+					<br style="clear:both;">
+				</div>
+				<script>
+					function imageResizerResize(side_length){
+						document.querySelector('#b64r').innerHTML='<br /><input type="button" value="+" onclick="if(document.querySelector(\'#new_content\').value==\'[content]\'){document.querySelector(\'#new_content\').value=\'\';}document.querySelector(\'#new_content\').value+=document.querySelector(\'#image_resizer_data\').value;" /><br /><textarea id="image_resizer_data" onmouseover="this.select();" style="width:300px;height:100px;font-size:10px;"></textarea>';
+						var img = document.getElementById('image_resizer_org');
+						var canvas = document.getElementById('image_resizer_resized');
+						if(img.width>1){
+							var ratio=img.width/img.height;
+						}else{
+							var ratio=1;
+						}
+						var ctx = canvas.getContext('2d');
+						if(ratio>1){
+							canvas.width=side_length;
+							canvas.height=side_length/ratio;
+							ctx.drawImage(img, 0, 0, side_length,side_length/ratio);
+						}else{
+							canvas.width=side_length*ratio;
+							canvas.height=side_length;
+							ctx.drawImage(img, 0, 0, side_length*ratio,side_length);
+						}
+						var blobber=canvas.toDataURL('image/jpeg',0.9);
+						if(blobber.indexOf(':image/')){
+							var context='<!-- IMAGE START --><img src="'+blobber+'" border="0" style="margin:5px; max-width:100%; width:'+side_length+'px;" /><!-- IMAGE END -->';
+						}else{
+							var context='<!-- FILE START --><a href="'+blobber+'" target="_blank">[-link-text-or-image-]</a><!-- FILE END -->';
+						}
+						document.getElementById('image_resizer_data').value=context;
+						//img.src='';
+					}
+
+					function b64FileSelect(selected_file){
+						var reader=new FileReader();
+						reader.readAsDataURL(selected_file);
+						document.querySelector('#b64').innerHTML='<br /><span style="color:#990000;">-working, please wait-</span>';
+						reader.onload=function(){
+							if(reader.result.indexOf(':image/')){
+								var context='<!-- IMAGE START --><img src="'+reader.result+'" border="0" style="margin:5px; max-width:100%; width:200px;" /><!-- IMAGE END -->';
+							}else{
+								var context='<!-- FILE START --><a href="'+reader.result+'" target="_blank">[-link-text-or-image-]</a><!-- FILE END -->';
+							}
+							document.querySelector('#b64').innerHTML='<input type="button" value="+" onclick="document.querySelector(\'#new_content\').value+=document.querySelector(\'#b64c2\').value;" /><input type="button" value="x" onclick="document.querySelector(\'#b64s\').value=\'\';this.parentNode.innerHTML=\'\';" /><br /><textarea id="b64c2" onmouseover="this.select();" style="width:200px;height:100px;font-size:10px;">'+context+'</textarea>';
+						};
+					}
+
+					/*
+					=== BASE 64 ENCODER ===
+					based on http://jpillora.com/base64-encoder/
+					*/
+					if(typeof window.FileReader === 'undefined'){document.getElementById('dropper').innerHTML='BROWSER<br />NOT<br />SUPPORTED!';}
+					var dropper = document.getElementById("dropper");
+					var results = document.getElementById("results");
+					dropper.ondragover = function(){dropper.className='hover';return false;};
+					dropper.ondragend = function(){dropper.className='';return false;};
+					dropper.ondrop = function (e){
+						e.preventDefault();
+						var files = [].slice.call(e.dataTransfer.files);
+						files.forEach(function (file){
+							var reader = new FileReader();
+							reader.onload = function(event){
+								fileLoaded(file.name, event.target.result);
+							};
+							reader.readAsDataURL(file);
+						});
+						dropper.className='';
+					return false;
+					};
+
+					function fileLoaded(filename, dataUri) {
+
+						var div = document.createElement("div");
+						div.style['width'] = '110px';
+						div.style['margin-right']='10px';
+						div.className = 'item';
+						div.style['float']='left';
+
+						var remove = document.createElement("button");
+						remove.style['float']='right';
+						remove.className = 'remove';
+						remove.innerHTML = 'x';
+						remove.onclick = function() {results.removeChild(div);};
+						div.appendChild(remove);
+
+
+						var adder = document.createElement("button");
+							adder.style['float']='right';
+							adder.className = 'adder';
+							adder.innerHTML = '+';
+							adder.onclick = function() {
+							if(document.querySelector('#new_content').value=='[content]'){document.querySelector('#new_content').value='';}
+							document.querySelector('#new_content').value+=document.querySelector('#b64c1').value;
+						};
+						div.appendChild(adder);
+
+						var name = document.createElement("div");
+						name.innerHTML = filename.substr(-20);
+						name.style['font-size']='10px';
+						div.appendChild(name);
+
+						var ta = document.createElement("textarea");
+						ta.onmouseover = function(){ta.select();};
+						ta.id='b64c1';
+						ta.style['width']='100px';
+						ta.style['height']='100px';
+						ta.style['font-size']='10px';
+
+						if(/^data:image/.test(dataUri)) {
+							var imgDiv = document.createElement("div");
+							var img = document.createElement("img");
+							img.src = dataUri;
+							img.style['max-width']='100px';
+							img.style['height-width']='100px';
+							imgDiv.appendChild(img);
+							div.appendChild(imgDiv);
+							ta.value = '<!-- IMAGE START --><img src="'+dataUri+'" border="0" style="margin:5px; max-width:100%; width:200px;" /><!-- IMAGE END -->';
+						}else{
+							ta.value = '<!-- FILE START --><a href="'+dataUri+'" target="_blank">[-link-text-or-image-]</a><!-- FILE END -->';
+						}
+
+						div.appendChild(ta);
+
+						results.appendChild(div);
+					}
+				</script>
+			</div>
+		</div>
+		<hr>
+		<div style="text-align:right;"><a href="https://www.warpsite.net/ducttapesolutions/index.html" target="_blank" style="color:#aaaaaa; font-size:10px; font-family:sans-serif;">NanoWiki - A Duct-Tape Solution</a>&nbsp;<a href="handler.php" target="_blank" style="color:#aaaaaa; font-size:10px; font-family:sans-serif;">[H]</a></div>
+		<script>
+			document.getElementById('save').setAttribute('download',this_location);document.title=document.getElementById('page_title').innerHTML;
+			document.getElementById('localstorage_updated').style.color='';document.getElementById('localstorage_updated').style.backgroundColor='';
+			if(nanowiki_localcontent[0]){document.getElementById('nanowiki_panel_autosave').checked=true;}
+			if(document.getElementById('nanowiki_panel').innerHTML==''){document.getElementById('nanowiki_panel').innerHTML=nanowiki_localcontent[1];}
+		</script>
+</body></html>
