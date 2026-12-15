@@ -213,7 +213,7 @@ var MD5=function(string){function RotateLeft(lValue,iShiftBits){return(lValue<<i
 						<form method="post" action="'.parse_url($_SERVER['REQUEST_URI'])['path'].'">
 							'.$warning.'
 							<textarea name="content" spellcheck="false" id="content" wrap="hard" style="width:100%;height:25vh;font-size:11px;resize:vertical;" oninput="document.getElementById(\'content_html\').innerHTML=this.value.replaceAll(\'</text'.'_area>\',\'</text'.'area>\');">'.str_replace('</text'.'area>','</text'.'_area>',$content).'</text'.'area>
-							<div contenteditable="true" id="content_html" style="border:#99f solid 1px; width:100%;height:25vh;resize: vertical;overflow:auto;" onkeyup="document.getElementById(\'content\').value=this.innerHTML;">'.$content.'</div>
+							<div contenteditable="true" id="content_html" style="border:#99f solid 1px; width:100%;height:25vh;resize: vertical;overflow:auto;" onkeyup="document.getElementById(\'content\').value=this.innerHTML;">'.str_replace('</text'.'_area>','</text'.'area>',$content).'</div>
 							<input type="hidden" name="update" value="'.$_GET['edit'].'" />
 							<div style="display:flex;justify-content:space-between;font-size:11px;">
 								<div>
